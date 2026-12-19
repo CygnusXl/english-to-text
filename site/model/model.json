@@ -1,0 +1,8 @@
+{
+  "charset": "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789 .,;:!?'\"-()&/",
+  "num_classes": 77,
+  "blank": 0,
+  "img_h": 64,
+  "img_w": 1024,
+  "timesteps": 256
+}
