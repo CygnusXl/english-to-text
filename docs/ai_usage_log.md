@@ -65,3 +65,25 @@ recorded in this file.
 **Student decisions and responsibilities**
 
 - Training, exporting and committing the model, enabling Pages, and checking the result on your own handwriting.
+
+
+## 2026-12-20: Sample pages, results, and cleanup after training
+
+**What the AI did**
+
+- Added three SMHD test-split sample pages and a picker to the website (`site/samples/`). They are the first three
+  test-split pages in page order, not chosen for being easy.
+- Removed the Streamlit app (`app.py`, `.streamlit/`, `requirements.txt`), the module only it used
+  (`src/recognizer.py`), and empty placeholder files, as the student decided. The packages the app needed were
+  moved into `requirements-train.txt`.
+- Wrote the README "Results" section from the numbers the student's own run printed.
+
+**What the student did**
+
+- Trained the model (40 epochs, 5.78% best SMHD validation CER at epoch 35), scored the test splits
+  (IAM 6.45% CER / 21.80% WER, SMHD 7.58% / 23.14% model only), exported the ONNX model and tried the site.
+
+**Caveats**
+
+- One run, no tuning. The test lines were cut using their transcripts, so full-page accuracy is lower. No phone
+  photos have been measured.

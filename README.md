@@ -4,8 +4,8 @@ English handwriting-to-text with a custom CRNN-CTC model (PyTorch).
 University Deep Learning project: a full-page photo or scan of English
 handwritten notes goes in, editable text comes out.
 
-> **Status: recognizer, training, evaluation code and the GitHub Pages website are in place; no model has been trained yet.**
-> No accuracy numbers exist, and none will be claimed until they are measured.
+> **Status: one model trained (IAM + SMHD). On held-out test lines it reaches 6.45% CER on IAM and 7.58% CER on SMHD
+> (see "Results"). Nothing has been measured on phone photos or full pages yet.**
 
 ## Goal
 
@@ -29,11 +29,11 @@ handwritten notes goes in, editable text comes out.
 
 ```
 data/            raw, processed, real_page_test (kept out of Git)
-notebooks/       dataset analysis
+site/            the GitHub Pages website (runs in the browser)
 scripts/         helper scripts (check_env.py, make_demo_pages.py)
 src/             line_detection (page cleanup + line finding), preprocess, vocabulary,
                  model, augment, dataset, smhd (data preparation), train, decode,
-                 correct (NLP step), evaluate, metrics, recognizer (app bridge)
+                 correct (NLP step), evaluate, metrics
 tests/           unit tests
 checkpoints/     model weights (kept out of Git)
 results/         curves, tables, example predictions
@@ -89,6 +89,21 @@ python -m src.evaluate --checkpoint checkpoints/best.pt --own data/real_page_tes
 Report corpus CER and WER (total edits divided by total reference characters or words), and
 report the "model only" and "model + NLP fix" rows side by side.
 
+## Results
+
+One training run (40 epochs, `python -m src.train --smhd data/processed/smhd_lines --epochs 40`), checkpoint chosen
+by SMHD validation CER (best at epoch 35). The test splits were scored once, afterwards, with
+`python -m src.evaluate --checkpoint checkpoints/run1.pt --iam --smhd data/processed/smhd_lines`:
+
+| Test set | Lines | Model only (CER / WER) | Model + dictionary fix (CER / WER) |
+|---|---|---|---|
+| IAM | 2,915 | 6.45% / 21.80% | 6.07% / 17.10% |
+| SMHD | 661 | 7.58% / 23.14% | 6.94% / 18.46% |
+
+What these numbers do **not** cover: the lines were cut using their transcripts, so a full page also suffers
+line-finding errors (the detector gets the exact line count on about 87% of unseen SMHD pages); neither dataset
+contains phone photos; there was no tuning and only one run.
+
 ## Website (GitHub Pages)
 
 `site/` is a static website that does everything in the visitor's browser (no server, no API, the photo
@@ -126,7 +141,7 @@ Pages in SMHD have known line counts, which makes automatic line detection measu
 | `detect_lines_adaptive`, 60 other pages (not used to choose settings) | 60 | 52 | 59 | 1 |
 
 The browser code gives identical boxes to the Python code on the same masks (60 of 60 pages). These
-numbers are about *finding lines*, not about reading them: no model has been trained yet.
+numbers are about *finding lines*, not about reading them; reading accuracy is in "Results".
 
 ## Milestone 1: inspect your environment
 
@@ -136,48 +151,16 @@ python3 scripts/check_env.py
 
 The script only reads information; it installs nothing.
 
-## Web app (Streamlit)
-
-```bash
-python3 -m venv .venv && source .venv/bin/activate
-pip install -r requirements.txt
-streamlit run app.py
-```
-
-The app is a step-by-step walkthrough: original image, grayscale, lighting
-flattening, ink mask, straightening, line detection (with the projection
-profile), line crops, and recognition. Each step shows the image and an
-explanation below it, using the real numbers from the page being processed.
-
-Current state: steps 1-7 work. Step 8 (text) is disabled until a trained
-checkpoint exists at `checkpoints/best.pt`; the app shows a notice instead of
-inventing text. Once a checkpoint is there, the sidebar has an "NLP word
-correction" switch (off by default). No external API is used.
-
-### Examples
+## Demo pages
 
 `examples/manifest.csv` (columns `file, title, ground_truth, source`) lists
-the pages offered in the **Example page** selector. The three demo pages that
-ship with the repo are drawn by `scripts/make_demo_pages.py` with a computer
+the demo pages. The three that ship with the repo are drawn by `scripts/make_demo_pages.py` with a computer
 font. They are **not** real handwriting and **not** from the training data.
-Real test-set samples will be exported into the same folder and manifest
-after the dataset has been inspected (Milestone 2), and the app will then
-show the model output next to the ground truth with CER and WER.
+Real test-split pages are in `site/samples/`.
 
 Run the tests with `pip install pytest` then `python3 -m pytest tests -v`.
 The line-detection tests use a synthetic page, so they check the geometry
 code, not real handwriting accuracy.
-
-### Deploy on Streamlit Community Cloud
-
-1. Push this repo to GitHub.
-2. In Streamlit Community Cloud choose **New app**, pick this repo, branch
-   `main`, and main file path `app.py`.
-3. Once a model is trained, the weights must be in the repo for the deployed
-   app to see them. `checkpoints/*.pt` is git-ignored, so add the final model
-   on purpose: `git add -f checkpoints/best.pt` (keep it under GitHub's
-   100 MB file limit, or use Git LFS). Also add `torch` to `requirements.txt`
-   at that point, and `symspellpy` if you want the NLP correction switch to work.
 
 ## Dataset attribution
 

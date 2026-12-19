@@ -33,7 +33,6 @@ PACKAGES = [
     "pandas",
     "tqdm",
     "pytest",
-    "streamlit",
     "gradio",
 ]
 
