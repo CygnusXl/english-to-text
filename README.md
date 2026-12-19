@@ -12,7 +12,8 @@ handwritten notes goes in, editable text comes out.
 1. Preprocess a page image (OpenCV).
 2. Detect and crop text lines.
 3. Recognize each line with a CNN + BiLSTM + CTC model trained from scratch.
-4. Optionally fix near-miss words with an offline dictionary step (NLP).
+4. Fix near-miss words with a small language model that reads the surrounding sentence, tidy punctuation and
+   capital letters (NLP), and show the result next to the untouched text.
 5. Join the lines in reading order and return text.
 
 ## Limitations (to be extended as we learn more)
@@ -22,7 +23,8 @@ handwritten notes goes in, editable text comes out.
   scans with cross-outs). Neither contains phone photos, so results on your own
   notes must be measured separately (see "Honest evaluation" below).
 - SMHD is licensed CC BY-NC 4.0 (non-commercial use only).
-- The NLP correction step can also change names and rare words by mistake.
+- The plain dictionary step (used only as a fallback on the site) can also change names and rare words by mistake. The language-model step only fixes
+  words the dictionary does not know and cannot catch a wrong word that is itself a real word.
 - Not every handwriting style is supported.
 
 ## Project structure
@@ -30,10 +32,10 @@ handwritten notes goes in, editable text comes out.
 ```
 data/            raw, processed, real_page_test (kept out of Git)
 site/            the GitHub Pages website (runs in the browser)
-scripts/         helper scripts (check_env.py, make_demo_pages.py)
+scripts/         helper scripts (check_env.py, make_demo_pages.py, export_onnx.py, evaluate_context.py)
 src/             line_detection (page cleanup + line finding), preprocess, vocabulary,
                  model, augment, dataset, smhd (data preparation), train, decode,
-                 correct (NLP step), evaluate, metrics
+                 correct + context_fix (NLP steps), evaluate, metrics
 tests/           unit tests
 checkpoints/     model weights (kept out of Git)
 results/         curves, tables, example predictions
@@ -100,6 +102,19 @@ by SMHD validation CER (best at epoch 35). The test splits were scored once, aft
 | IAM | 2,915 | 6.45% / 21.80% | 6.07% / 17.10% |
 | SMHD | 661 | 7.58% / 23.14% | 6.94% / 18.46% |
 
+### Language-model fix (applied automatically on the website, shown next to the untouched text)
+
+Measured with `python -m scripts.evaluate_context` on the same exported model, settings chosen on validation lines
+and the test lines scored once (CER / WER; method and caveats in [`docs/grammar_fix.md`](docs/grammar_fix.md)):
+
+| Test set | Lines | Model only | Plain dictionary fix | Language-model fix |
+|---|---|---|---|---|
+| IAM | 2,915 | 6.39% / 23.37% | 5.93% / 18.01% | **5.34% / 16.94%** |
+| SMHD (pages 1 to 120 only) | 201 | 4.82% / 19.12% | 4.15% / 15.56% | **3.85% / 14.70%** |
+
+These use spacing-normalised text on both sides, so they differ a little from the table above. The SMHD subset is
+smaller and easier than the full 661-line split: compare rows within a table only.
+
 What these numbers do **not** cover: the lines were cut using their transcripts, so a full page also suffers
 line-finding errors (the detector gets the exact line count on about 87% of unseen SMHD pages); neither dataset
 contains phone photos; there was no tuning and only one run.
@@ -108,8 +123,10 @@ contains phone photos; there was no tuning and only one run.
 
 `site/` is a static website that does everything in the visitor's browser (no server, no API, the photo
 is never uploaded): OpenCV.js cleans and straightens the page, finds the text lines, the trained model
-runs through ONNX Runtime Web, and an optional dictionary step fixes near-miss words. The JavaScript
-mirrors `src/line_detection.py`, `src/preprocess.py` and `src/correct.py`.
+runs through ONNX Runtime Web, and optional steps fix near-miss words (a dictionary, or DistilBERT reading the
+surrounding sentence, downloaded once when the first page is read) and tidy punctuation and capitals. The
+result page shows the untouched text on the left and the fixed text on the right. The JavaScript
+mirrors `src/line_detection.py`, `src/preprocess.py`, `src/correct.py` and `src/context_fix.py`.
 
 **Publish it**
 
@@ -128,7 +145,11 @@ mirrors `src/line_detection.py`, `src/preprocess.py` and `src/correct.py`.
 The page also has a picker with three sample pages from the SMHD test split (`site/samples/`, CC BY-NC 4.0),
 so you can try it without your own photo. The model never trained on those pages.
 
-**Tests**: `node --test tests/js/site.test.mjs` (no packages needed).
+**Tests**: `node --test tests/js/site.test.mjs tests/js/context.test.mjs` (no packages needed).
+
+`site/lm/` holds the 66 MB language model (DistilBERT, Apache-2.0, see `site/lm/README.md`). It is kept in the
+repository so the site needs no outside service. Cloudflare Pages rejects files over 25 MiB; GitHub Pages and
+Netlify accept it.
 
 ### What has been measured (line detection)
 
@@ -166,6 +187,8 @@ code, not real handwriting accuracy.
 
 - **IAM Handwriting Database**, line-level copy `Teklia/IAM-line` (MIT license):
   https://huggingface.co/datasets/Teklia/IAM-line
+- **DistilBERT** (`distilbert-base-uncased`, Apache-2.0), Sanh, V., Debut, L., Chaumond, J., Wolf, T. (2019),
+  arXiv:1910.01108; ONNX 8-bit conversion by `Xenova/distilbert-base-uncased` on Hugging Face.
 - **Student Messy Handwritten Dataset (SMHD)**, CC BY-NC 4.0 (non-commercial). Nisa, H.,
   Thom, J., Ciesielski, V., Tennakoon, R. (2023). RMIT University.
   DOI 10.25439/rmt.24312715.v1. Hugging Face copy:

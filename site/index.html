@@ -68,14 +68,22 @@
   <section class="card" id="result-card" aria-labelledby="out-h" hidden>
     <h2 id="out-h">2. Result</h2>
     <p id="result-summary" class="hint"></p>
-    <textarea id="text" rows="12" spellcheck="false" aria-label="Recognized text (editable)"></textarea>
-    <div class="row">
-      <label class="check"><input id="fix" type="checkbox"> Fix common word errors with a dictionary
-        (can also change names and rare words)</label>
+    <div class="compare">
+      <div>
+        <h3>As read</h3>
+        <textarea id="text-raw" rows="12" spellcheck="false" readonly aria-label="Text exactly as the recognizer read it"></textarea>
+        <p class="hint">Exactly what the model read, with no fixes.</p>
+      </div>
+      <div>
+        <h3>With fixes <span id="lm-status" class="hint" aria-live="polite"></span></h3>
+        <textarea id="text" rows="12" spellcheck="false" aria-label="Text with fixes applied (editable)"></textarea>
+        <p class="hint">Unknown words are re-checked against the surrounding sentence, and punctuation spacing and
+          capital letters are tidied. Copy and download use this text. Always compare with the left side.</p>
+      </div>
     </div>
     <div class="row">
-      <button id="copy" type="button">Copy text</button>
-      <button id="download" type="button">Download .txt</button>
+      <button id="copy" type="button">Copy text with fixes</button>
+      <button id="download" type="button">Download .txt with fixes</button>
     </div>
     <details>
       <summary>How the page was split into lines</summary>
@@ -91,11 +99,13 @@
       <li>Text lines are found with a projection profile.</li>
       <li>A small neural network (CNN + BiLSTM + CTC), trained from scratch on IAM and the Student Messy Handwritten
         Dataset, reads each line.</li>
-      <li>Optionally, a dictionary fixes near-miss words.</li>
+      <li>A small language model (DistilBERT, downloaded once, about 66 MB) re-checks words the dictionary does not know
+        against the surrounding sentence, and simple rules tidy punctuation and capital letters. The result is shown
+        next to the untouched text so you can compare.</li>
     </ol>
     <p>It is a university project, not a finished product. Accuracy depends on the handwriting and the photo; always
       check the result. Reading a page can take from several seconds to a minute or more, depending on your device.</p>
-    <p class="hint">The Student Messy Handwritten Dataset is licensed CC BY-NC 4.0 (non-commercial use only).</p>
+    <p class="hint">The Student Messy Handwritten Dataset is licensed CC BY-NC 4.0 (non-commercial use only). The optional language model is DistilBERT (Apache-2.0, Sanh et al. 2019).</p>
   </section>
 </main>
 <script type="module" src="js/main.js"></script>
