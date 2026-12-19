@@ -10,7 +10,6 @@ datasets
 huggingface_hub
 scipy
 symspellpy
-jiwer
-matplotlib
-tqdm
 pytest
+onnx
+onnxruntime
