@@ -308,3 +308,112 @@ def draw_profile_view(
     cv2.line(graph, (thr_x, 0), (thr_x, h), (220, 40, 40), 2)
     cv2.line(graph, (0, 0), (0, h), (150, 150, 150), 1)
     return cv2.hconcat([page, graph])
+
+
+# ---------------------------------------------------------------------------
+# Adaptive detector: separates touching lines by cutting at valleys of the row profile.
+# Written with plain numpy (no scipy) so the browser version in site/js/lines.js can mirror it
+# step by step.
+# ---------------------------------------------------------------------------
+
+
+def _gaussian_smooth(values: np.ndarray, sigma: float) -> np.ndarray:
+    radius = max(1, int(round(3 * sigma)))
+    x = np.arange(-radius, radius + 1, dtype=np.float64)
+    kernel = np.exp(-0.5 * (x / sigma) ** 2)
+    kernel /= kernel.sum()
+    padded = np.pad(values.astype(np.float64), radius, mode="edge")
+    return np.convolve(padded, kernel, mode="valid")
+
+
+def estimate_line_pitch(profile: np.ndarray, min_fraction: float = 0.012, max_fraction: float = 0.3) -> int:
+    """Distance in rows between neighbouring text lines, from the autocorrelation of the row profile."""
+    h = len(profile)
+    x = _gaussian_smooth(profile, max(1.0, h * 0.002))
+    x = x - x.mean()
+    denom = float(np.dot(x, x))
+    lo, hi = max(2, int(h * min_fraction)), max(3, int(h * max_fraction))
+    if denom <= 0 or hi >= h:
+        return max(2, int(h * 0.05))
+    acf = np.array([float(np.dot(x[:-lag], x[lag:])) / denom for lag in range(lo, hi + 1)])
+    best = float(acf.max())
+    for i in range(1, len(acf) - 1):  # smallest local maximum that is nearly as strong as the best
+        if acf[i] >= acf[i - 1] and acf[i] > acf[i + 1] and acf[i] >= 0.6 * best:
+            return lo + i
+    return lo + int(acf.argmax())
+
+
+def detect_lines_adaptive(
+    ink: np.ndarray,
+    margin_fraction: float = 0.03,
+    clip_percentile: float = 80.0,
+    min_dip: float = 0.2,
+    min_height_ratio: float = 0.25,
+    edge_fraction: float = 0.1,
+) -> list[LineBox]:
+    """Detect text lines even when ascenders and descenders of neighbouring lines touch.
+
+    1. Row-ink profile (ignoring the outer margins). Very heavy rows (page edges, ruled lines,
+       scanner shadows) are clipped at `clip_percentile` so they cannot swamp the real text lines.
+       The profile is then smoothed in proportion to the line pitch.
+    2. Peaks of the profile are line centres; peaks closer than 0.7 pitch are merged.
+    3. A pair of neighbouring peaks is only kept as two lines if the valley between them is at
+       least `min_dip` (fraction) lower than the smaller peak; otherwise the weaker one is dropped.
+    4. Peaks lower than `min_height_ratio` of the median peak are stray marks, not lines.
+    5. Lines are cut at the valleys between kept peaks.
+    """
+    h, w = ink.shape
+    m = int(w * margin_fraction)
+    inner = ink[:, m:w - m] if w - 2 * m > 10 else ink
+    profile = (inner > 0).sum(axis=1).astype(np.float64)
+    if profile.max() <= 0:
+        return []
+    profile = np.minimum(profile, np.percentile(profile, clip_percentile))
+    if profile.max() <= 0:
+        return []
+    pitch = estimate_line_pitch(profile)
+    smooth = _gaussian_smooth(profile, max(1.0, pitch / 6.0))
+
+    cand = [i for i in range(1, h - 1) if smooth[i] > smooth[i - 1] and smooth[i] >= smooth[i + 1]]
+    kept: list[int] = []
+    for i in sorted(cand, key=lambda j: -smooth[j]):
+        if all(abs(i - k) >= 0.7 * pitch for k in kept):
+            kept.append(i)
+    kept.sort()
+    if not kept:
+        return []
+
+    changed = True
+    while changed and len(kept) > 1:
+        changed = False
+        worst, worst_dip = None, min_dip
+        for a, b in zip(kept[:-1], kept[1:]):
+            lower = min(smooth[a], smooth[b])
+            dip = (lower - smooth[a:b + 1].min()) / lower if lower > 0 else 0.0
+            if dip < worst_dip:
+                worst, worst_dip = (a, b), dip
+        if worst is not None:
+            a, b = worst
+            kept.remove(a if smooth[a] < smooth[b] else b)
+            changed = True
+
+    median_peak = float(np.median([smooth[i] for i in kept]))
+    kept = [i for i in kept if smooth[i] >= min_height_ratio * median_peak]
+    if not kept:
+        return []
+
+    cuts = [int(a + np.argmin(smooth[a:b + 1])) for a, b in zip(kept[:-1], kept[1:])]
+    top = kept[0]
+    while top > 0 and smooth[top] > edge_fraction * smooth[kept[0]]:
+        top -= 1
+    bottom = kept[-1]
+    while bottom < h - 1 and smooth[bottom] > edge_fraction * smooth[kept[-1]]:
+        bottom += 1
+    edges = [top] + cuts + [bottom + 1]
+
+    boxes: list[LineBox] = []
+    for y0, y1 in zip(edges[:-1], edges[1:]):
+        box = _box_for_rows(ink, y0, y1)
+        if box is not None and y1 - y0 >= 3:
+            boxes.append(box)
+    return boxes

@@ -4,7 +4,7 @@ English handwriting-to-text with a custom CRNN-CTC model (PyTorch).
 University Deep Learning project: a full-page photo or scan of English
 handwritten notes goes in, editable text comes out.
 
-> **Status: recognizer, training and evaluation code are in place; no model has been trained yet.**
+> **Status: recognizer, training, evaluation code and the GitHub Pages website are in place; no model has been trained yet.**
 > No accuracy numbers exist, and none will be claimed until they are measured.
 
 ## Goal
@@ -88,6 +88,43 @@ python -m src.evaluate --checkpoint checkpoints/best.pt --own data/real_page_tes
 
 Report corpus CER and WER (total edits divided by total reference characters or words), and
 report the "model only" and "model + NLP fix" rows side by side.
+
+## Website (GitHub Pages)
+
+`site/` is a static website that does everything in the visitor's browser (no server, no API, the photo
+is never uploaded): OpenCV.js cleans and straightens the page, finds the text lines, the trained model
+runs through ONNX Runtime Web, and an optional dictionary step fixes near-miss words. The JavaScript
+mirrors `src/line_detection.py`, `src/preprocess.py` and `src/correct.py`.
+
+**Publish it**
+
+1. Train, then export the model for the browser (see `site/model/README.md`):
+
+   ```bash
+   python -m scripts.export_onnx --checkpoint checkpoints/best.pt --out site/model
+   git add site/model/model.onnx site/model/model.json
+   ```
+
+2. Merge into `main` and push. On GitHub: **Settings > Pages > Build and deployment > Source: GitHub Actions**.
+   `.github/workflows/pages.yml` then publishes `site/` at `https://<user>.github.io/english-to-text/`.
+   (Without a model the site still works as a line-detection demo and says that no model is installed.)
+
+**Try it locally**: `python3 -m http.server 8000 --directory site`, then open <http://localhost:8000>.
+
+**Tests**: `node --test tests/js/site.test.mjs` (no packages needed).
+
+### What has been measured (line detection)
+
+Pages in SMHD have known line counts, which makes automatic line detection measurable:
+
+| Detector | Pages | Exact line count | Within 1 line | Off by more than 2 |
+|---|---|---|---|---|
+| old projection profile (`detect_lines`) | 60 | 26 | 41 | 11 |
+| `detect_lines_adaptive`, first 60 pages | 60 | 54 | 60 | 0 |
+| `detect_lines_adaptive`, 60 other pages (not used to choose settings) | 60 | 52 | 59 | 1 |
+
+The browser code gives identical boxes to the Python code on the same masks (60 of 60 pages). These
+numbers are about *finding lines*, not about reading them: no model has been trained yet.
 
 ## Milestone 1: inspect your environment
 

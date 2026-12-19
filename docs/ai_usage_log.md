@@ -34,3 +34,34 @@ recorded in this file.
 
 - Choosing the datasets and the IAM + SMHD mix, running the training, and reporting results.
 - Reviewing the generated code before submitting it.
+
+
+## 2026-12-19: GitHub Pages website and line-detection check
+
+**What the AI did**
+
+- Wrote the static website in `site/` (OpenCV.js + ONNX Runtime Web + a dictionary step), the model export
+  script `scripts/export_onnx.py`, the Pages workflow `.github/workflows/pages.yml`, and tests
+  (`tests/js/site.test.mjs`, new cases in `tests/test_line_detection.py`).
+- Added `detect_lines_adaptive` to `src/line_detection.py` after measuring that the existing detector found
+  the exact line count on only 26 of 60 SMHD pages.
+
+**What was checked, and how**
+
+- Line counts were compared with the transcript line counts on 120 SMHD pages (the clipping setting was chosen
+  on the first 60 and confirmed on the other 60); results are in the README.
+- The ONNX export matches PyTorch (logit difference about 6e-8), and the browser runtime matches PyTorch.
+- The JavaScript line detector gives the same boxes as the Python one; the JavaScript word corrector agrees
+  with SymSpell on 300 of 300 noisy words.
+- The site ran end to end in headless Chrome with a random-weight model (page cleaned, 19 lines found and
+  fed through the network). Its text was meaningless, as expected for random weights.
+
+**Not yet done**
+
+- No trained model, so no accuracy on real handwriting, and the website has not been tried with one.
+- Not tested on phone photos or on a phone browser; the SMHD pages are flatbed scans.
+- The workflow has not been run on GitHub.
+
+**Student decisions and responsibilities**
+
+- Training, exporting and committing the model, enabling Pages, and checking the result on your own handwriting.

@@ -88,3 +88,43 @@ def test_manual_fallback_uses_given_ranges():
     manual = manual_line_boxes(prepared.ink, ranges)
     assert len(manual) == 2
     assert manual_line_boxes(prepared.ink, [(10, 10)]) == []
+
+
+# --- detect_lines_adaptive (used by the website) ---------------------------------------------
+
+
+def _synthetic_ink(n_lines=6, with_edge_bar=False):
+    from src.line_detection import detect_lines_adaptive  # noqa: F401  (import check)
+
+    ink = np.zeros((700, 420), np.uint8)
+    rng = np.random.default_rng(0)
+    for k in range(n_lines):
+        top = 60 + k * 95
+        band = (rng.random((34, 340)) > 0.45).astype(np.uint8) * 255  # busy, text-like band
+        ink[top:top + 34, 40:380] = band
+    if with_edge_bar:
+        ink[8:12, :] = 255  # scanner edge or ruled line spanning the full width
+    return ink
+
+
+def test_adaptive_finds_each_line_once():
+    from src.line_detection import detect_lines_adaptive
+
+    boxes = detect_lines_adaptive(_synthetic_ink(6))
+    assert len(boxes) == 6
+    assert [b.y0 for b in boxes] == sorted(b.y0 for b in boxes)
+    for k, box in enumerate(boxes):
+        centre = 60 + k * 95 + 17
+        assert box.y0 <= centre <= box.y1
+
+
+def test_adaptive_is_not_thrown_off_by_a_full_width_bar():
+    from src.line_detection import detect_lines_adaptive
+
+    assert len(detect_lines_adaptive(_synthetic_ink(6, with_edge_bar=True))) in (6, 7)
+
+
+def test_adaptive_returns_nothing_for_a_blank_page():
+    from src.line_detection import detect_lines_adaptive
+
+    assert detect_lines_adaptive(np.zeros((300, 300), np.uint8)) == []
