@@ -110,6 +110,8 @@ mirrors `src/line_detection.py`, `src/preprocess.py` and `src/correct.py`.
    (Without a model the site still works as a line-detection demo and says that no model is installed.)
 
 **Try it locally**: `python3 -m http.server 8000 --directory site`, then open <http://localhost:8000>.
+The page also has a picker with three sample pages from the SMHD test split (`site/samples/`, CC BY-NC 4.0),
+so you can try it without your own photo. The model never trained on those pages.
 
 **Tests**: `node --test tests/js/site.test.mjs` (no packages needed).
 

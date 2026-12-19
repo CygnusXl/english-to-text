@@ -33,6 +33,15 @@
       <input id="file" type="file" accept="image/*">
       <span>Tap to choose a photo, or drop an image here</span>
     </label>
+    <div class="row">
+      <label for="sample">Or try a page from the dataset's test split:</label>
+      <select id="sample">
+        <option value="">Choose a sample page…</option>
+        <option value="0006">Sample page 1 (SMHD 0006)</option>
+        <option value="0013">Sample page 2 (SMHD 0013)</option>
+        <option value="0016">Sample page 3 (SMHD 0016)</option>
+      </select>
+    </div>
     <div id="preview-wrap" hidden>
       <canvas id="preview" aria-label="Your page"></canvas>
       <div class="row">
@@ -47,6 +56,12 @@
       <progress id="progress" max="100" value="0"></progress>
       <p id="progress-text" aria-live="polite"></p>
     </div>
+    <details id="sample-truth" hidden>
+      <summary>What the dataset says this page contains</summary>
+      <pre id="truth"></pre>
+      <p class="hint">A # marks a crossed-out word. Spacing around punctuation differs from this site's output.
+        Pages are from the Student Messy Handwritten Dataset (CC BY-NC 4.0).</p>
+    </details>
     <p id="error" class="error" role="alert" hidden></p>
   </section>
 

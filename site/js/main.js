@@ -102,6 +102,7 @@ function updateRunButton() {
 
 async function loadFile(file) {
   showError("");
+  $("sample-truth").hidden = true;
   if (!file || !file.type.startsWith("image/")) return showError("Please choose an image file (JPG, PNG, ...).");
   try {
     try {
@@ -139,7 +140,19 @@ function drawPreview() {
   ctx.restore();
 }
 
-$("file").addEventListener("change", (e) => loadFile(e.target.files[0]));
+$("file").addEventListener("change", (e) => { $("sample").value = ""; loadFile(e.target.files[0]); });
+$("sample").addEventListener("change", async (e) => {
+  const id = e.target.value;
+  if (!id) return;
+  try {
+    const [img, txt] = await Promise.all([fetch(`samples/${id}.jpg`), fetch(`samples/${id}.txt`)]);
+    if (!img.ok) throw new Error("missing sample");
+    await loadFile(new File([await img.blob()], `${id}.jpg`, { type: "image/jpeg" }));
+    if (txt.ok) { $("truth").textContent = (await txt.text()).trim(); $("sample-truth").hidden = false; }
+  } catch {
+    showError("The sample page could not be loaded.");
+  }
+});
 const drop = $("drop");
 ["dragenter", "dragover"].forEach((t) => drop.addEventListener(t, (e) => { e.preventDefault(); drop.classList.add("over"); }));
 ["dragleave", "drop"].forEach((t) => drop.addEventListener(t, (e) => { e.preventDefault(); drop.classList.remove("over"); }));
