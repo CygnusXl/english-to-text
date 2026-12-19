@@ -4,6 +4,9 @@
 -r requirements.txt
 torch
 datasets
+huggingface_hub
+scipy
+symspellpy
 jiwer
 matplotlib
 tqdm

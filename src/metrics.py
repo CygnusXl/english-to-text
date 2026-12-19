@@ -37,3 +37,19 @@ def wer(reference: str, hypothesis: str) -> float:
     if not ref_words:
         return 0.0 if not hyp_words else 1.0
     return edit_distance(ref_words, hyp_words) / len(ref_words)
+
+
+def corpus_cer(references: Sequence[str], hypotheses: Sequence[str]) -> float:
+    """CER over a whole set: total edits divided by total reference characters.
+
+    This is the number to report for a test set. Averaging per-line CERs would let short
+    lines count as much as long ones.
+    """
+    errors = sum(edit_distance(r, h) for r, h in zip(references, hypotheses))
+    return errors / max(1, sum(len(r) for r in references))
+
+
+def corpus_wer(references: Sequence[str], hypotheses: Sequence[str]) -> float:
+    """WER over a whole set: total word edits divided by total reference words."""
+    errors = sum(edit_distance(r.split(), h.split()) for r, h in zip(references, hypotheses))
+    return errors / max(1, sum(len(r.split()) for r in references))

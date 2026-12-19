@@ -35,8 +35,8 @@ st.set_page_config(page_title="English Handwriting to Text", page_icon="📝", l
 
 
 @st.cache_resource(show_spinner="Loading recognition model...")
-def get_recognizer():
-    return load_recognizer()
+def get_recognizer(correct: bool = False):
+    return load_recognizer(correct=correct)
 
 
 @st.cache_data
@@ -84,7 +84,16 @@ st.caption(
     "how the page is cleaned up, split into lines and read, one step at a time."
 )
 
-recognizer = get_recognizer()
+with st.sidebar:
+    st.header("Settings")
+    nlp_fix = st.checkbox(
+        "NLP word correction",
+        value=False,
+        help="Fixes near-miss words with an offline dictionary (SymSpell). It can also change names "
+        "and rare words by mistake, so compare the result with and without it.",
+    )
+
+recognizer = get_recognizer(correct=nlp_fix)
 if recognizer is None:
     st.warning(
         "**No trained recognition model is loaded yet.** Steps 1-7 (cleaning up the page and finding "
@@ -95,15 +104,14 @@ if recognizer is None:
 with st.expander("Limitations"):
     st.markdown(
         "- English only; conventional left-to-right, top-to-bottom notes.\n"
-        "- The first model is trained on synthetic handwriting, so accuracy on real, "
-        "messy handwriting can be much lower. Check the output before relying on it.\n"
+        "- The model is trained on IAM (neat handwriting) and SMHD (messy student scans), not on phone "
+        "photos, so accuracy on your own notes can be much lower. Check the output before relying on it.\n"
         "- Automatic line detection can fail on overlapping lines, ruled paper, "
         "shadows or curved pages. Use manual line boundaries in the sidebar if it does.\n"
         "- Not every handwriting style is supported."
     )
 
 with st.sidebar:
-    st.header("Settings")
     deskew = st.checkbox("Straighten tilted page", value=True)
     mode = st.radio("Line detection", ["Automatic", "Manual boundaries"])
     ink_fraction = st.slider("Ink sensitivity", 0.01, 0.30, 0.05, 0.01, help="Lower = picks up fainter lines.")

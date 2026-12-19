@@ -4,7 +4,7 @@ English handwriting-to-text with a custom CRNN-CTC model (PyTorch).
 University Deep Learning project: a full-page photo or scan of English
 handwritten notes goes in, editable text comes out.
 
-> **Status: Milestone 1 (environment inspection).** Nothing is trained yet.
+> **Status: recognizer, training and evaluation code are in place; no model has been trained yet.**
 > No accuracy numbers exist, and none will be claimed until they are measured.
 
 ## Goal
@@ -12,13 +12,17 @@ handwritten notes goes in, editable text comes out.
 1. Preprocess a page image (OpenCV).
 2. Detect and crop text lines.
 3. Recognize each line with a CNN + BiLSTM + CTC model trained from scratch.
-4. Join the lines in reading order and return text.
+4. Optionally fix near-miss words with an offline dictionary step (NLP).
+5. Join the lines in reading order and return text.
 
 ## Limitations (to be extended as we learn more)
 
 - English only, conventional left-to-right, top-to-bottom notes.
-- The first training data (OpenHand-Synth) is synthetic, so results on real
-  handwriting must be measured separately on real pages.
+- Training data is IAM (neat handwriting, many writers) plus SMHD (messy student
+  scans with cross-outs). Neither contains phone photos, so results on your own
+  notes must be measured separately (see "Honest evaluation" below).
+- SMHD is licensed CC BY-NC 4.0 (non-commercial use only).
+- The NLP correction step can also change names and rare words by mistake.
 - Not every handwriting style is supported.
 
 ## Project structure
@@ -26,15 +30,64 @@ handwritten notes goes in, editable text comes out.
 ```
 data/            raw, processed, real_page_test (kept out of Git)
 notebooks/       dataset analysis
-scripts/         helper scripts (check_env.py)
-src/             dataset, preprocessing, line_detection, vocabulary,
-                 model, train, decode, evaluate, page_pipeline
+scripts/         helper scripts (check_env.py, make_demo_pages.py)
+src/             line_detection (page cleanup + line finding), preprocess, vocabulary,
+                 model, augment, dataset, smhd (data preparation), train, decode,
+                 correct (NLP step), evaluate, metrics, recognizer (app bridge)
 tests/           unit tests
 checkpoints/     model weights (kept out of Git)
 results/         curves, tables, example predictions
 ```
 
-Files in `src/` and `tests/` are added milestone by milestone.
+## Training
+
+Install the training packages (install `torch` first so it matches your CUDA build):
+
+```bash
+pip install -r requirements-train.txt
+```
+
+1. **Prepare the messy data (SMHD).** Downloads the Hugging Face copy and cuts each page
+   into lines using the known line count. Pages where that many lines cannot be found are
+   skipped and reported.
+
+   ```bash
+   python -m src.smhd --out data/processed/smhd_lines
+   ```
+
+   In the transcripts `#` marks a crossed-out word that was not transcribed. By default the
+   `#` is removed so the model learns to skip struck-out words; `--crossouts skip-lines`
+   drops those lines instead. Try both and compare.
+
+2. **Train on IAM + SMHD.** IAM (`Teklia/IAM-line`) downloads automatically.
+
+   ```bash
+   python -m src.train --smhd data/processed/smhd_lines --smhd-repeat 1 --epochs 40
+   ```
+
+   `--smhd-repeat` repeats the SMHD lines in each epoch, which raises the messy share of the
+   mix. Try 1 and 2 and keep the one with the lower SMHD validation CER. The checkpoint with
+   the best SMHD validation CER is saved to `checkpoints/best.pt`.
+
+3. **Evaluate**, with and without the NLP step:
+
+   ```bash
+   python -m src.evaluate --checkpoint checkpoints/best.pt --smhd data/processed/smhd_lines --iam
+   ```
+
+### Honest evaluation
+
+Validation and test lines are split **by page**, so no page contributes to both training and
+testing. For the number that matters, photograph 30-50 lines of your own handwriting, save
+each as `<name>.png` with the exact text in `<name>.txt` inside `data/real_page_test/`, keep
+them out of training, and run:
+
+```bash
+python -m src.evaluate --checkpoint checkpoints/best.pt --own data/real_page_test
+```
+
+Report corpus CER and WER (total edits divided by total reference characters or words), and
+report the "model only" and "model + NLP fix" rows side by side.
 
 ## Milestone 1: inspect your environment
 
@@ -59,7 +112,8 @@ explanation below it, using the real numbers from the page being processed.
 
 Current state: steps 1-7 work. Step 8 (text) is disabled until a trained
 checkpoint exists at `checkpoints/best.pt`; the app shows a notice instead of
-inventing text. No external API is used.
+inventing text. Once a checkpoint is there, the sidebar has an "NLP word
+correction" switch (off by default). No external API is used.
 
 ### Examples
 
@@ -84,12 +138,16 @@ code, not real handwriting accuracy.
    app to see them. `checkpoints/*.pt` is git-ignored, so add the final model
    on purpose: `git add -f checkpoints/best.pt` (keep it under GitHub's
    100 MB file limit, or use Git LFS). Also add `torch` to `requirements.txt`
-   at that point.
+   at that point, and `symspellpy` if you want the NLP correction switch to work.
 
 ## Dataset attribution
 
-OpenHand-Synth: https://huggingface.co/datasets/to-be/OpenHand-Synth
-(license and citation to be confirmed from the dataset card in Milestone 2).
+- **IAM Handwriting Database**, line-level copy `Teklia/IAM-line` (MIT license):
+  https://huggingface.co/datasets/Teklia/IAM-line
+- **Student Messy Handwritten Dataset (SMHD)**, CC BY-NC 4.0 (non-commercial). Nisa, H.,
+  Thom, J., Ciesielski, V., Tennakoon, R. (2023). RMIT University.
+  DOI 10.25439/rmt.24312715.v1. Hugging Face copy:
+  https://huggingface.co/datasets/marfberg/Student-Messy-Handwritten-Dataset
 
 ## AI assistance
 

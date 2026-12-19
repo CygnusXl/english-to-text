@@ -1,16 +1,17 @@
 """Bridge between the app and the trained CRNN-CTC line recognizer.
 
-The recognizer itself (model.py, vocabulary.py, decode.py) is built in
-Milestones 3-5. Until a trained checkpoint exists, load_recognizer()
-returns None and the app shows the segmentation results only. It never
-returns fake text.
+The recognizer itself lives in model.py, vocabulary.py and decode.py. Until a
+trained checkpoint exists, load_recognizer() returns None and the app shows the
+segmentation results only. It never returns fake text.
 
-Contract for later milestones: src/decode.py must provide
+src/decode.py provides
 
-    load_for_inference(checkpoint_path: str, device: str) -> Callable[[list[np.ndarray]], list[str]]
+    load_for_inference(checkpoint_path: str, device: str, correct: bool = False)
+        -> Callable[[list[np.ndarray]], list[str]]
 
 which takes grayscale line crops (uint8, white background) and returns one
-decoded string per crop.
+decoded string per crop. correct=True adds the optional SymSpell word-correction
+step (src/correct.py), which needs the `symspellpy` package.
 """
 
 from __future__ import annotations
@@ -25,19 +26,16 @@ CHECKPOINT_PATH = Path("checkpoints/best.pt")
 Recognizer = Callable[[list[np.ndarray]], list[str]]
 
 
-def load_recognizer(checkpoint_path: Path = CHECKPOINT_PATH) -> Recognizer | None:
-    """Return a recognizer, or None when no trained model is available yet."""
+def load_recognizer(checkpoint_path: Path = CHECKPOINT_PATH, correct: bool = False) -> Recognizer | None:
+    """Return a recognizer, or None when no trained model (or no torch) is available."""
     if not Path(checkpoint_path).exists():
         return None
     try:
-        from src.decode import load_for_inference  # written in Milestone 5
-    except ImportError:
-        return None
-
-    try:
         import torch
 
-        device = "cuda" if torch.cuda.is_available() else "cpu"
+        from src.decode import load_for_inference
     except ImportError:
         return None
-    return load_for_inference(str(checkpoint_path), device)
+
+    device = "cuda" if torch.cuda.is_available() else "cpu"
+    return load_for_inference(str(checkpoint_path), device, correct=correct)
