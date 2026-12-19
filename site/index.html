@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Messy handwriting to text</title>
+<meta name="description" content="Turn a photo or scan of messy English handwriting into editable text. Runs entirely in your browser.">
+<link rel="stylesheet" href="style.css">
+<script src="coi-serviceworker.min.js"></script>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Messy handwriting to text</h1>
+    <p class="lead">Upload a photo or scan of a page of English handwriting and get editable text.
+      Everything runs in your browser: your image is never uploaded anywhere.</p>
+  </header>
+
+  <section class="card" aria-labelledby="status-h">
+    <h2 id="status-h">Status</h2>
+    <ul class="status" aria-live="polite">
+      <li><span id="dot-cv" class="dot"></span> Image tools: <span id="st-cv">loading…</span></li>
+      <li><span id="dot-model" class="dot"></span> Recognizer: <span id="st-model">loading…</span></li>
+      <li><span id="dot-dict" class="dot"></span> Dictionary: <span id="st-dict">loading…</span></li>
+    </ul>
+    <p id="no-model" class="notice" hidden>No trained model has been added to this site yet, so it can clean the page and
+      find the text lines but cannot read them. See <code>site/model/README.md</code> in the repository.</p>
+  </section>
+
+  <section class="card" aria-labelledby="in-h">
+    <h2 id="in-h">1. Choose a page</h2>
+    <label class="drop" id="drop">
+      <input id="file" type="file" accept="image/*">
+      <span>Tap to choose a photo, or drop an image here</span>
+    </label>
+    <div class="row">
+      <label for="sample">Or try a page from the dataset's test split:</label>
+      <select id="sample">
+        <option value="">Choose a sample page…</option>
+        <option value="0006">Sample page 1 (SMHD 0006)</option>
+        <option value="0013">Sample page 2 (SMHD 0013)</option>
+        <option value="0016">Sample page 3 (SMHD 0016)</option>
+      </select>
+    </div>
+    <div id="preview-wrap" hidden>
+      <canvas id="preview" aria-label="Your page"></canvas>
+      <div class="row">
+        <button id="rot-left" type="button">Rotate left</button>
+        <button id="rot-right" type="button">Rotate right</button>
+        <button id="run" type="button" class="primary" disabled>Read handwriting</button>
+      </div>
+      <p class="hint">Best results: dark ink on light paper, even light, the page filling the photo, one column of text.
+        If the photo is sideways, rotate it first.</p>
+    </div>
+    <div id="progress-wrap" hidden>
+      <progress id="progress" max="100" value="0"></progress>
+      <p id="progress-text" aria-live="polite"></p>
+    </div>
+    <details id="sample-truth" hidden>
+      <summary>What the dataset says this page contains</summary>
+      <pre id="truth"></pre>
+      <p class="hint">A # marks a crossed-out word. Spacing around punctuation differs from this site's output.
+        Pages are from the Student Messy Handwritten Dataset (CC BY-NC 4.0).</p>
+    </details>
+    <p id="error" class="error" role="alert" hidden></p>
+  </section>
+
+  <section class="card" id="result-card" aria-labelledby="out-h" hidden>
+    <h2 id="out-h">2. Result</h2>
+    <p id="result-summary" class="hint"></p>
+    <textarea id="text" rows="12" spellcheck="false" aria-label="Recognized text (editable)"></textarea>
+    <div class="row">
+      <label class="check"><input id="fix" type="checkbox"> Fix common word errors with a dictionary
+        (can also change names and rare words)</label>
+    </div>
+    <div class="row">
+      <button id="copy" type="button">Copy text</button>
+      <button id="download" type="button">Download .txt</button>
+    </div>
+    <details>
+      <summary>How the page was split into lines</summary>
+      <canvas id="boxes" aria-label="Page with detected text lines outlined"></canvas>
+      <p class="hint">If lines were merged or split wrongly, retake the photo with the page flatter and better lit.</p>
+    </details>
+  </section>
+
+  <section class="card">
+    <h2>How it works and what to expect</h2>
+    <ol>
+      <li>The page is straightened and shadows are removed (OpenCV).</li>
+      <li>Text lines are found with a projection profile.</li>
+      <li>A small neural network (CNN + BiLSTM + CTC), trained from scratch on IAM and the Student Messy Handwritten
+        Dataset, reads each line.</li>
+      <li>Optionally, a dictionary fixes near-miss words.</li>
+    </ol>
+    <p>It is a university project, not a finished product. Accuracy depends on the handwriting and the photo; always
+      check the result. Reading a page can take from several seconds to a minute or more, depending on your device.</p>
+    <p class="hint">The Student Messy Handwritten Dataset is licensed CC BY-NC 4.0 (non-commercial use only).</p>
+  </section>
+</main>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

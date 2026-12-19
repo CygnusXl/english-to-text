@@ -1,4 +1,4 @@
-"""Checks that every example in examples/manifest.csv is usable by the app.
+"""Checks that every example in examples/manifest.csv is usable (for example as a demo page for the website).
 
 Run: python3 -m pytest tests/test_examples.py -v
 
