@@ -1,0 +1,5 @@
+# The website in site/ is plain static HTML, CSS and JavaScript (all third-party files are
+# already vendored in site/vendor/), so there is no build step: Netlify publishes site/ as is.
+[build]
+  publish = "site"
+  command = ""
