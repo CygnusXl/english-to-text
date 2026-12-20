@@ -3,7 +3,7 @@
 import json
 from pathlib import Path
 
-from src.context_fix import WordPiece, detok, tidy_lines
+from src.context_fix import WordPiece, apply_replacements, detok, tidy_lines
 
 FIXTURES = json.loads((Path(__file__).parent / "js" / "fixtures" / "context.json").read_text(encoding="utf-8"))
 
@@ -28,3 +28,12 @@ def test_wordpiece_special_tokens_and_fixtures():
     assert (wp.cls, wp.sep, wp.mask, wp.unk) == (101, 102, 103, 100)
     for case in FIXTURES["tokens"]:
         assert wp.encode(case["text"]) == case["ids"], case["text"]
+
+
+def test_apply_replacements_shifts_marks():
+    line, marks = apply_replacements("isnoone to hear jou", [], [(0, 7, "is no one", "isnoone"), (16, 19, "you", "jou")])
+    assert line == "is no one to hear you"
+    assert [(line[s:e], o) for s, e, o in marks] == [("is no one", "isnoone"), ("you", "jou")]
+    line2, marks2 = apply_replacements(line, marks, [(10, 12, "two", "to")])
+    assert line2 == "is no one two hear you"
+    assert [line2[s:e] for s, e, _ in marks2] == ["is no one", "two", "you"]

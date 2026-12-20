@@ -1,13 +1,13 @@
 import { preparePage, cropLine, normalizeLine, createRecognizer, MAX_SIDE } from "./pipeline.js";
 import { TextCorrector } from "./correct.js";
-import { ContextFixer, WordPiece, tidyLines } from "./context.js";
+import { ContextFixer, WordPiece, tidyLines, dictionaryFix } from "./context.js";
 
 const $ = (id) => document.getElementById(id);
 const tick = () => new Promise((r) => setTimeout(r, 0));
 
 const state = {
   cv: null, ort: null, recognizer: null, corrector: null, bitmap: null, rotation: 0, rawLines: [], busy: false,
-  contextFixer: null, contextLoading: null, contextResult: null, contextRun: 0, contextFailed: false,
+  finalText: "", changes: [], contextFixer: null, contextLoading: null, contextResult: null, contextRun: 0, contextFailed: false,
 };
 
 function setStatus(key, text, kind) {
@@ -202,13 +202,48 @@ function grayToCanvas(cv, gray, boxes, canvas) {
   });
 }
 
+function currentText() {
+  return $("text").hidden ? state.finalText : $("text").value;
+}
+
+/** Show the fixed text in the right box, with every changed word highlighted. */
 function renderText() {
   const raw = state.rawLines;
   $("text-raw").value = raw.join("\n");
-  let lines = raw;
-  if (state.contextResult && state.contextResult.key === raw.join("\n")) lines = state.contextResult.lines;
-  else if (state.contextFailed && state.corrector) lines = raw.map((l) => state.corrector.fixText(l)); // fallback
-  $("text").value = tidyLines(lines).join("\n");
+  let fixed;
+  if (state.contextResult && state.contextResult.key === raw.join("\n")) fixed = state.contextResult;
+  else if (state.contextFailed && state.corrector) fixed = dictionaryFix(raw, state.corrector);
+  else fixed = { lines: raw.map((l) => l), marks: raw.map(() => []) };
+  const tidy = tidyLines(fixed.lines);
+  state.finalText = tidy.join("\n");
+  state.changes = [];
+  if (!$("text").hidden) return; // the person is editing: leave their text alone
+  const view = $("text-view");
+  view.textContent = "";
+  tidy.forEach((line, li) => {
+    // The tidy rules never change the length of a line, so the marks stay valid; if one ever did, show it unmarked.
+    const marks = line.length === fixed.lines[li].length ? fixed.marks[li] : [];
+    let pos = 0;
+    for (const m of marks) {
+      view.append(line.slice(pos, m.start));
+      const mark = document.createElement("mark");
+      mark.textContent = line.slice(m.start, m.end);
+      mark.title = "was: " + m.original;
+      view.append(mark);
+      state.changes.push([m.original, mark.textContent]);
+      pos = m.end;
+    }
+    view.append(line.slice(pos) + (li < tidy.length - 1 ? "\n" : ""));
+  });
+  const list = $("changes-list");
+  list.textContent = "";
+  for (const [from, to] of state.changes) {
+    const li = document.createElement("li");
+    li.textContent = `${from} \u2192 ${to}`;
+    list.append(li);
+  }
+  $("changes").hidden = !state.changes.length;
+  $("changes-sum").textContent = `${state.changes.length} word${state.changes.length === 1 ? "" : "s"} changed`;
 }
 
 // ---- language-model correction (downloaded when the first page is read) ----------------------
@@ -246,11 +281,11 @@ async function applyContext() {
   const myRun = ++state.contextRun;
   try {
     const fixer = await loadContextFixer();
-    const lines = await fixer.fixLines(state.rawLines, (done, total) => {
-      if (myRun === state.contextRun) setLmStatus(total ? `checking words ${done} of ${total}` : "nothing to check");
+    const result = await fixer.fixLines(state.rawLines, (label, done, total) => {
+      if (myRun === state.contextRun) setLmStatus(total ? `checking ${label}: ${done} of ${total}` : `no ${label} to check`);
     });
-    if (myRun !== state.contextRun) return; // the page was read again or the box was switched off meanwhile
-    state.contextResult = { key, lines };
+    if (myRun !== state.contextRun) return; // the page was read again meanwhile
+    state.contextResult = { key, lines: result.lines, marks: result.marks };
     setLmStatus("fixes applied");
   } catch (error) {
     console.error(error);
@@ -281,6 +316,7 @@ async function run() {
 
     if (!state.recognizer) {
       $("text").value = "";
+      $("text-view").textContent = "";
       $("result-summary").textContent = `Found ${n} text line${n === 1 ? "" : "s"}, but no trained model is installed, so they cannot be read yet.`;
       setProgress(100, "Done (no recognizer).");
       return;
@@ -293,6 +329,7 @@ async function run() {
       return arr;
     });
 
+    $("text").hidden = true; $("text-view").hidden = false; $("edit").textContent = "Edit text";
     state.rawLines = [];
     loadContextFixer().catch(() => {}); // start the download now so it is ready when reading ends
     state.contextResult = null;
@@ -324,13 +361,34 @@ async function run() {
 
 $("run").addEventListener("click", run);
 
+$("edit").addEventListener("click", () => {
+  if ($("text").hidden) {
+    $("text").value = state.finalText;
+    $("text").hidden = false;
+    $("text-view").hidden = true;
+    $("edit").textContent = "Done editing";
+    $("text").focus();
+  } else {
+    state.finalText = $("text").value;
+    $("text").hidden = true;
+    $("text-view").hidden = false;
+    $("text-view").textContent = state.finalText; // highlights are dropped once the text has been edited
+    $("changes").hidden = true;
+    $("edit").textContent = "Edit text";
+  }
+});
 $("copy").addEventListener("click", async () => {
-  try { await navigator.clipboard.writeText($("text").value); $("copy").textContent = "Copied"; }
-  catch { $("text").select(); document.execCommand("copy"); $("copy").textContent = "Copied"; }
+  try { await navigator.clipboard.writeText(currentText()); $("copy").textContent = "Copied"; }
+  catch {
+    const box = $("text");
+    const wasHidden = box.hidden;
+    box.hidden = false; box.value = currentText(); box.select(); document.execCommand("copy"); box.hidden = wasHidden;
+    $("copy").textContent = "Copied";
+  }
   setTimeout(() => ($("copy").textContent = "Copy text with fixes"), 1500);
 });
 $("download").addEventListener("click", () => {
-  const url = URL.createObjectURL(new Blob([$("text").value], { type: "text/plain" }));
+  const url = URL.createObjectURL(new Blob([currentText()], { type: "text/plain" }));
   const a = Object.assign(document.createElement("a"), { href: url, download: "handwriting.txt" });
   a.click();
   URL.revokeObjectURL(url);

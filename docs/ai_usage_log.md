@@ -115,3 +115,27 @@ recorded in this file.
 - The tidy rules cost a little against transcripts (see `docs/grammar_fix.md`); they are a style choice.
 - Speed was measured in headless Chrome on a server CPU, not on a phone.
 - A 66 MB model file is now in the repository.
+
+
+## 2026-12-20: Splitting, real-word fixes and highlighted changes
+
+**What the AI did**
+
+- After the student's own photo showed merged words ("isnoone") and real words that do not fit ("jour", "four"),
+  extended the language-model fixer with word splitting, a rare-word pass and a common-word pass, in
+  `src/context_fix.py` and `site/js/context.js`.
+- Chose the settings on validation lines (each pass kept only if it improved them), then scored the test lines a
+  second time; this is stated in `docs/grammar_fix.md`.
+- Highlighted every changed word in the result (hover shows the original), added a change list and an
+  "Edit text" mode, as the student asked.
+- Checked in headless Chrome that the browser output and highlighted words equal the Python output on 72 lines.
+
+**What the student did**
+
+- Tested the site with their own handwriting, found the problem, and asked for the fixes to be highlighted.
+
+**Caveats**
+
+- The test lines were looked at twice (see the doc). The gains from the later passes are small on the datasets;
+  the gain on the student's messy photo is larger but is one page, not a measurement.
+- The fixer still cannot repair misreads that are far from the right word. The recognizer is the main limit.
