@@ -34,3 +34,7 @@ details { margin-top:.5rem; } summary { cursor:pointer; color:var(--accent); }
 code { background:var(--bg); padding:.05rem .3rem; border-radius:4px; }
 select { font:inherit; padding:.4rem .6rem; border-radius:.4rem; max-width:100%; }
 #truth { white-space:pre-wrap; font:inherit; background:rgba(127,127,127,.12); padding:.75rem; border-radius:.4rem; overflow-x:auto; }
+
+.compare { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: .5rem 0; }
+.compare h3 { margin: 0 0 .4rem; font-size: 1rem; }
+@media (max-width: 760px) { .compare { grid-template-columns: 1fr; } }

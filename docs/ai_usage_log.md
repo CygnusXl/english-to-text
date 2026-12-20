@@ -87,3 +87,31 @@ recorded in this file.
 
 - One run, no tuning. The test lines were cut using their transcripts, so full-page accuracy is lower. No phone
   photos have been measured.
+
+
+## 2026-12-20: Optional grammar and context fixes for the website
+
+**What the AI did**
+
+- Wrote the tidy rules (spacing, `i` to `I`, capitals) and a context-aware word fixer that re-scores dictionary
+  candidates with a small masked language model (DistilBERT, Apache-2.0, 8-bit ONNX), in Python
+  (`src/context_fix.py`) and in JavaScript (`site/js/context.js`), plus a WordPiece tokenizer written for both.
+- Ran the trained recognizer on held-out lines, chose the settings on validation lines, and scored the test
+  lines once (`docs/grammar_fix.md`, `scripts/evaluate_context.py`).
+- Showed the result side by side on the site as the student asked: the untouched text on the left, the text with the
+  fixes (applied automatically) on the right. The language model starts downloading when a page is read.
+- Added JavaScript and Python tests. Checked in headless Chrome that the browser output equals the Python
+  output on 40 real recognizer lines (12 corrections).
+
+**What the student did**
+
+- Chose "rule-based tidy plus contextual language-model correction", asked for the fixes to be automatic with a
+  before/after view, reviews the result, and pushes it.
+
+**Caveats**
+
+- The SMHD test figure uses 201 lines (pages 1 to 120), not the full 661-line split.
+- The fixer only repairs words missing from the dictionary; it is not a full grammar checker.
+- The tidy rules cost a little against transcripts (see `docs/grammar_fix.md`); they are a style choice.
+- Speed was measured in headless Chrome on a server CPU, not on a phone.
+- A 66 MB model file is now in the repository.

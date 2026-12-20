@@ -1,0 +1,3946 @@
+{
+ "tokens": [
+  {
+   "text": "hello world",
+   "ids": [
+    7592,
+    2088
+   ]
+  },
+  {
+   "text": "don't can't it's",
+   "ids": [
+    2123,
+    1005,
+    1056,
+    2064,
+    1005,
+    1056,
+    2009,
+    1005,
+    1055
+   ]
+  },
+  {
+   "text": "Nawaz Sharif 1947",
+   "ids": [
+    6583,
+    4213,
+    2480,
+    20351,
+    4006
+   ]
+  },
+  {
+   "text": "hello-world, (parenthesis); colon: yes!",
+   "ids": [
+    7592,
+    1011,
+    2088,
+    1010,
+    1006,
+    6687,
+    24124,
+    1007,
+    1025,
+    16844,
+    1024,
+    2748,
+    999
+   ]
+  },
+  {
+   "text": "recieve unkonwn xqzv",
+   "ids": [
+    28667,
+    2666,
+    3726,
+    4895,
+    19648,
+    7962,
+    1060,
+    4160,
+    2480,
+    2615
+   ]
+  },
+  {
+   "text": "café naïve",
+   "ids": [
+    7668,
+    15743
+   ]
+  },
+  {
+   "text": "a quick brown fox jumps over the lazy dog",
+   "ids": [
+    1037,
+    4248,
+    2829,
+    4419,
+    14523,
+    2058,
+    1996,
+    13971,
+    3899
+   ]
+  },
+  {
+   "text": "impossible piece of television but for clever",
+   "ids": [
+    5263,
+    3538,
+    1997,
+    2547,
+    2021,
+    2005,
+    12266
+   ]
+  },
+  {
+   "text": "ABC xyz123 3.14",
+   "ids": [
+    5925,
+    1060,
+    2100,
+    2480,
+    12521,
+    2509,
+    1017,
+    1012,
+    2403
+   ]
+  }
+ ],
+ "candidates": [
+  {
+   "word": "nould",
+   "cands": [
+    [
+     "would",
+     1
+    ],
+    [
+     "could",
+     1
+    ],
+    [
+     "gould",
+     1
+    ],
+    [
+     "mould",
+     1
+    ],
+    [
+     "world",
+     2
+    ],
+    [
+     "should",
+     2
+    ]
+   ]
+  },
+  {
+   "word": "langrwl",
+   "cands": [
+    [
+     "gangrel",
+     2
+    ]
+   ]
+  },
+  {
+   "word": "staygered",
+   "cands": [
+    [
+     "staggered",
+     1
+    ],
+    [
+     "stammered",
+     2
+    ],
+    [
+     "swaggered",
+     2
+    ]
+   ]
+  },
+  {
+   "word": "etcelesa",
+   "cands": []
+  },
+  {
+   "word": "onlyjoking",
+   "cands": []
+  },
+  {
+   "word": "riewver",
+   "cands": [
+    [
+     "river",
+     2
+    ],
+    [
+     "viewer",
+     2
+    ],
+    [
+     "reaver",
+     2
+    ],
+    [
+     "griever",
+     2
+    ]
+   ]
+  },
+  {
+   "word": "segrralman",
+   "cands": []
+  },
+  {
+   "word": "grard",
+   "cands": [
+    [
+     "grand",
+     1
+    ],
+    [
+     "guard",
+     1
+    ],
+    [
+     "grad",
+     1
+    ],
+    [
+     "gerard",
+     1
+    ],
+    [
+     "gard",
+     1
+    ],
+    [
+     "board",
+     2
+    ]
+   ]
+  },
+  {
+   "word": "moring",
+   "cands": [
+    [
+     "morning",
+     1
+    ],
+    [
+     "moving",
+     1
+    ],
+    [
+     "boring",
+     1
+    ],
+    [
+     "mooring",
+     1
+    ],
+    [
+     "mowing",
+     1
+    ],
+    [
+     "morin",
+     1
+    ]
+   ]
+  },
+  {
+   "word": "casnalty",
+   "cands": [
+    [
+     "casualty",
+     1
+    ],
+    [
+     "casually",
+     2
+    ],
+    [
+     "carnality",
+     2
+    ],
+    [
+     "carnally",
+     2
+    ]
+   ]
+  },
+  {
+   "word": "beliveronce",
+   "cands": [
+    [
+     "deliverance",
+     2
+    ]
+   ]
+  },
+  {
+   "word": "wouldn",
+   "cands": [
+    [
+     "would",
+     1
+    ],
+    [
+     "world",
+     2
+    ],
+    [
+     "could",
+     2
+    ],
+    [
+     "worlds",
+     2
+    ],
+    [
+     "wound",
+     2
+    ],
+    [
+     "wounds",
+     2
+    ]
+   ]
+  },
+  {
+   "word": "bett",
+   "cands": [
+    [
+     "best",
+     1
+    ],
+    [
+     "beta",
+     1
+    ],
+    [
+     "beat",
+     1
+    ],
+    [
+     "belt",
+     1
+    ],
+    [
+     "bet",
+     1
+    ],
+    [
+     "butt",
+     1
+    ]
+   ]
+  },
+  {
+   "word": "tooh",
+   "cands": [
+    [
+     "too",
+     1
+    ],
+    [
+     "took",
+     1
+    ],
+    [
+     "tool",
+     1
+    ],
+    [
+     "tooth",
+     1
+    ],
+    [
+     "pooh",
+     1
+    ],
+    [
+     "ooh",
+     1
+    ]
+   ]
+  },
+  {
+   "word": "moland",
+   "cands": [
+    [
+     "poland",
+     1
+    ],
+    [
+     "roland",
+     1
+    ],
+    [
+     "land",
+     2
+    ],
+    [
+     "island",
+     2
+    ],
+    [
+     "holland",
+     2
+    ],
+    [
+     "milan",
+     2
+    ]
+   ]
+  },
+  {
+   "word": "shusfled",
+   "cands": [
+    [
+     "shuffled",
+     1
+    ],
+    [
+     "shuffle",
+     2
+    ],
+    [
+     "shuffles",
+     2
+    ],
+    [
+     "shuffler",
+     2
+    ],
+    [
+     "hustled",
+     2
+    ],
+    [
+     "shuttled",
+     2
+    ]
+   ]
+  },
+  {
+   "word": "impropes",
+   "cands": [
+    [
+     "improves",
+     1
+    ],
+    [
+     "improper",
+     1
+    ],
+    [
+     "improve",
+     2
+    ],
+    [
+     "improved",
+     2
+    ],
+    [
+     "imposes",
+     2
+    ],
+    [
+     "improver",
+     2
+    ]
+   ]
+  },
+  {
+   "word": "fust",
+   "cands": [
+    [
+     "just",
+     1
+    ],
+    [
+     "must",
+     1
+    ],
+    [
+     "fast",
+     1
+    ],
+    [
+     "dust",
+     1
+    ],
+    [
+     "fist",
+     1
+    ],
+    [
+     "bust",
+     1
+    ]
+   ]
+  },
+  {
+   "word": "almast",
+   "cands": [
+    [
+     "almost",
+     1
+    ],
+    [
+     "last",
+     2
+    ],
+    [
+     "least",
+     2
+    ],
+    [
+     "blast",
+     2
+    ],
+    [
+     "alias",
+     2
+    ],
+    [
+     "alma",
+     2
+    ]
+   ]
+  },
+  {
+   "word": "parcifal",
+   "cands": [
+    [
+     "parsifal",
+     1
+    ],
+    [
+     "partial",
+     2
+    ],
+    [
+     "percival",
+     2
+    ],
+    [
+     "farcical",
+     2
+    ]
+   ]
+  },
+  {
+   "word": "torth",
+   "cands": [
+    [
+     "north",
+     1
+    ],
+    [
+     "worth",
+     1
+    ],
+    [
+     "forth",
+     1
+    ],
+    [
+     "tooth",
+     1
+    ],
+    [
+     "torch",
+     1
+    ],
+    [
+     "torah",
+     1
+    ]
+   ]
+  },
+  {
+   "word": "maffrey",
+   "cands": [
+    [
+     "jeffrey",
+     2
+    ],
+    [
+     "manfred",
+     2
+    ],
+    [
+     "palfrey",
+     2
+    ],
+    [
+     "affray",
+     2
+    ]
+   ]
+  },
+  {
+   "word": "adccident",
+   "cands": [
+    [
+     "accident",
+     1
+    ],
+    [
+     "accidents",
+     2
+    ],
+    [
+     "occident",
+     2
+    ]
+   ]
+  },
+  {
+   "word": "fication",
+   "cands": [
+    [
+     "fiction",
+     1
+    ],
+    [
+     "fixation",
+     1
+    ],
+    [
+     "location",
+     2
+    ],
+    [
+     "vacation",
+     2
+    ],
+    [
+     "citation",
+     2
+    ],
+    [
+     "fraction",
+     2
+    ]
+   ]
+  },
+  {
+   "word": "vergadamoet",
+   "cands": []
+  },
+  {
+   "word": "firsls",
+   "cands": [
+    [
+     "firsts",
+     1
+    ],
+    [
+     "first",
+     2
+    ],
+    [
+     "girls",
+     2
+    ],
+    [
+     "firms",
+     2
+    ],
+    [
+     "fires",
+     2
+    ],
+    [
+     "finals",
+     2
+    ]
+   ]
+  },
+  {
+   "word": "cile",
+   "cands": [
+    [
+     "file",
+     1
+    ],
+    [
+     "mile",
+     1
+    ],
+    [
+     "chile",
+     1
+    ],
+    [
+     "cole",
+     1
+    ],
+    [
+     "tile",
+     1
+    ],
+    [
+     "cite",
+     1
+    ]
+   ]
+  },
+  {
+   "word": "mobe",
+   "cands": [
+    [
+     "more",
+     1
+    ],
+    [
+     "move",
+     1
+    ],
+    [
+     "mode",
+     1
+    ],
+    [
+     "mob",
+     1
+    ],
+    [
+     "kobe",
+     1
+    ],
+    [
+     "robe",
+     1
+    ]
+   ]
+  },
+  {
+   "word": "pre",
+   "cands": [
+    [
+     "are",
+     1
+    ],
+    [
+     "re",
+     1
+    ],
+    [
+     "per",
+     1
+    ],
+    [
+     "pro",
+     1
+    ],
+    [
+     "prev",
+     1
+    ],
+    [
+     "pure",
+     1
+    ]
+   ]
+  },
+  {
+   "word": "woodrote",
+   "cands": [
+    [
+     "woodrow",
+     2
+    ],
+    [
+     "woodlot",
+     2
+    ],
+    [
+     "woodlots",
+     2
+    ]
+   ]
+  },
+  {
+   "word": "ligh",
+   "cands": [
+    [
+     "high",
+     1
+    ],
+    [
+     "light",
+     1
+    ],
+    [
+     "leigh",
+     1
+    ],
+    [
+     "sigh",
+     1
+    ],
+    [
+     "nigh",
+     1
+    ],
+    [
+     "lith",
+     1
+    ]
+   ]
+  },
+  {
+   "word": "mevement",
+   "cands": [
+    [
+     "movement",
+     1
+    ],
+    [
+     "element",
+     2
+    ],
+    [
+     "movements",
+     2
+    ],
+    [
+     "pavement",
+     2
+    ],
+    [
+     "tenement",
+     2
+    ],
+    [
+     "reverent",
+     2
+    ]
+   ]
+  },
+  {
+   "word": "norrative",
+   "cands": [
+    [
+     "narrative",
+     1
+    ],
+    [
+     "normative",
+     1
+    ],
+    [
+     "narratives",
+     2
+    ],
+    [
+     "formative",
+     2
+    ],
+    [
+     "nonnative",
+     2
+    ]
+   ]
+  },
+  {
+   "word": "messwahl",
+   "cands": [
+    [
+     "messiah",
+     2
+    ],
+    [
+     "messiahs",
+     2
+    ]
+   ]
+  },
+  {
+   "word": "wos",
+   "cands": [
+    [
+     "was",
+     1
+    ],
+    [
+     "los",
+     1
+    ],
+    [
+     "won",
+     1
+    ],
+    [
+     "wow",
+     1
+    ],
+    [
+     "dos",
+     1
+    ],
+    [
+     "pos",
+     1
+    ]
+   ]
+  },
+  {
+   "word": "bas",
+   "cands": [
+    [
+     "as",
+     1
+    ],
+    [
+     "was",
+     1
+    ],
+    [
+     "has",
+     1
+    ],
+    [
+     "bad",
+     1
+    ],
+    [
+     "base",
+     1
+    ],
+    [
+     "bay",
+     1
+    ]
+   ]
+  },
+  {
+   "word": "bailding",
+   "cands": [
+    [
+     "building",
+     1
+    ],
+    [
+     "balding",
+     1
+    ],
+    [
+     "bailing",
+     1
+    ],
+    [
+     "mailing",
+     2
+    ],
+    [
+     "binding",
+     2
+    ],
+    [
+     "buildings",
+     2
+    ]
+   ]
+  },
+  {
+   "word": "mebbe",
+   "cands": [
+    [
+     "member",
+     2
+    ],
+    [
+     "maybe",
+     2
+    ],
+    [
+     "mere",
+     2
+    ],
+    [
+     "merge",
+     2
+    ],
+    [
+     "debbie",
+     2
+    ],
+    [
+     "webb",
+     2
+    ]
+   ]
+  },
+  {
+   "word": "lunsdowne",
+   "cands": []
+  },
+  {
+   "word": "arenge",
+   "cands": [
+    [
+     "avenge",
+     1
+    ],
+    [
+     "range",
+     2
+    ],
+    [
+     "orange",
+     2
+    ],
+    [
+     "avenue",
+     2
+    ],
+    [
+     "arena",
+     2
+    ],
+    [
+     "arrange",
+     2
+    ]
+   ]
+  },
+  {
+   "word": "cireling",
+   "cands": [
+    [
+     "circling",
+     1
+    ],
+    [
+     "hireling",
+     1
+    ],
+    [
+     "curling",
+     2
+    ],
+    [
+     "carling",
+     2
+    ],
+    [
+     "crewing",
+     2
+    ],
+    [
+     "curdling",
+     2
+    ]
+   ]
+  },
+  {
+   "word": "noo",
+   "cands": [
+    [
+     "not",
+     1
+    ],
+    [
+     "no",
+     1
+    ],
+    [
+     "now",
+     1
+    ],
+    [
+     "non",
+     1
+    ],
+    [
+     "too",
+     1
+    ],
+    [
+     "nov",
+     1
+    ]
+   ]
+  },
+  {
+   "word": "rell",
+   "cands": [
+    [
+     "well",
+     1
+    ],
+    [
+     "real",
+     1
+    ],
+    [
+     "sell",
+     1
+    ],
+    [
+     "cell",
+     1
+    ],
+    [
+     "tell",
+     1
+    ],
+    [
+     "roll",
+     1
+    ]
+   ]
+  },
+  {
+   "word": "kictorid",
+   "cands": [
+    [
+     "victoria",
+     2
+    ]
+   ]
+  },
+  {
+   "word": "ethal",
+   "cands": [
+    [
+     "lethal",
+     1
+    ],
+    [
+     "ethan",
+     1
+    ],
+    [
+     "ethel",
+     1
+    ],
+    [
+     "ethyl",
+     1
+    ],
+    [
+     "that",
+     2
+    ],
+    [
+     "than",
+     2
+    ]
+   ]
+  },
+  {
+   "word": "aned",
+   "cands": [
+    [
+     "and",
+     1
+    ],
+    [
+     "aged",
+     1
+    ],
+    [
+     "ned",
+     1
+    ],
+    [
+     "anew",
+     1
+    ],
+    [
+     "ane",
+     1
+    ],
+    [
+     "awed",
+     1
+    ]
+   ]
+  },
+  {
+   "word": "healthicst",
+   "cands": [
+    [
+     "healthiest",
+     1
+    ],
+    [
+     "wealthiest",
+     2
+    ]
+   ]
+  },
+  {
+   "word": "teucher",
+   "cands": [
+    [
+     "teacher",
+     1
+    ],
+    [
+     "teachers",
+     2
+    ],
+    [
+     "teaches",
+     2
+    ],
+    [
+     "touched",
+     2
+    ],
+    [
+     "voucher",
+     2
+    ],
+    [
+     "tucker",
+     2
+    ]
+   ]
+  },
+  {
+   "word": "poople",
+   "cands": [
+    [
+     "people",
+     1
+    ],
+    [
+     "poole",
+     1
+    ],
+    [
+     "poodle",
+     1
+    ],
+    [
+     "popple",
+     1
+    ],
+    [
+     "google",
+     2
+    ],
+    [
+     "pool",
+     2
+    ]
+   ]
+  },
+  {
+   "word": "dultery",
+   "cands": [
+    [
+     "adultery",
+     1
+    ],
+    [
+     "cutlery",
+     2
+    ],
+    [
+     "duster",
+     2
+    ],
+    [
+     "sultry",
+     2
+    ],
+    [
+     "buttery",
+     2
+    ],
+    [
+     "dusters",
+     2
+    ]
+   ]
+  },
+  {
+   "word": "profsors",
+   "cands": [
+    [
+     "professors",
+     2
+    ],
+    [
+     "proffers",
+     2
+    ],
+    [
+     "proctors",
+     2
+    ]
+   ]
+  },
+  {
+   "word": "writch",
+   "cands": [
+    [
+     "witch",
+     1
+    ],
+    [
+     "wretch",
+     1
+    ],
+    [
+     "with",
+     2
+    ],
+    [
+     "which",
+     2
+    ],
+    [
+     "write",
+     2
+    ],
+    [
+     "watch",
+     2
+    ]
+   ]
+  },
+  {
+   "word": "munyard",
+   "cands": [
+    [
+     "mustard",
+     2
+    ],
+    [
+     "maynard",
+     2
+    ],
+    [
+     "lanyard",
+     2
+    ],
+    [
+     "cunard",
+     2
+    ],
+    [
+     "junkyard",
+     2
+    ],
+    [
+     "rudyard",
+     2
+    ]
+   ]
+  },
+  {
+   "word": "curley",
+   "cands": [
+    [
+     "curly",
+     1
+    ],
+    [
+     "hurley",
+     1
+    ],
+    [
+     "burley",
+     1
+    ],
+    [
+     "curled",
+     1
+    ],
+    [
+     "curlew",
+     1
+    ],
+    [
+     "curler",
+     1
+    ]
+   ]
+  },
+  {
+   "word": "pairi",
+   "cands": [
+    [
+     "pair",
+     1
+    ],
+    [
+     "pairs",
+     1
+    ],
+    [
+     "part",
+     2
+    ],
+    [
+     "air",
+     2
+    ],
+    [
+     "park",
+     2
+    ],
+    [
+     "paid",
+     2
+    ]
+   ]
+  },
+  {
+   "word": "manishtano",
+   "cands": []
+  },
+  {
+   "word": "diaging",
+   "cands": [
+    [
+     "digging",
+     1
+    ],
+    [
+     "dinging",
+     1
+    ],
+    [
+     "dating",
+     2
+    ],
+    [
+     "dining",
+     2
+    ],
+    [
+     "drawing",
+     2
+    ],
+    [
+     "dealing",
+     2
+    ]
+   ]
+  },
+  {
+   "word": "omicsion",
+   "cands": [
+    [
+     "omission",
+     1
+    ],
+    [
+     "mission",
+     2
+    ],
+    [
+     "emission",
+     2
+    ],
+    [
+     "omissions",
+     2
+    ],
+    [
+     "omicron",
+     2
+    ]
+   ]
+  },
+  {
+   "word": "youre",
+   "cands": [
+    [
+     "your",
+     1
+    ],
+    [
+     "yours",
+     1
+    ],
+    [
+     "you're",
+     1
+    ],
+    [
+     "yore",
+     1
+    ],
+    [
+     "you",
+     2
+    ],
+    [
+     "more",
+     2
+    ]
+   ]
+  },
+  {
+   "word": "nervons",
+   "cands": [
+    [
+     "nervous",
+     1
+    ],
+    [
+     "persons",
+     2
+    ],
+    [
+     "neurons",
+     2
+    ],
+    [
+     "nerves",
+     2
+    ],
+    [
+     "sermons",
+     2
+    ],
+    [
+     "neocons",
+     2
+    ]
+   ]
+  },
+  {
+   "word": "couldi",
+   "cands": [
+    [
+     "could",
+     1
+    ],
+    [
+     "would",
+     2
+    ],
+    [
+     "cold",
+     2
+    ],
+    [
+     "coli",
+     2
+    ],
+    [
+     "gould",
+     2
+    ],
+    [
+     "mould",
+     2
+    ]
+   ]
+  },
+  {
+   "word": "accordongly",
+   "cands": [
+    [
+     "accordingly",
+     1
+    ]
+   ]
+  },
+  {
+   "word": "erans",
+   "cands": [
+    [
+     "trans",
+     1
+    ],
+    [
+     "evans",
+     1
+    ],
+    [
+     "earns",
+     1
+    ],
+    [
+     "eras",
+     1
+    ],
+    [
+     "grans",
+     1
+    ],
+    [
+     "means",
+     2
+    ]
+   ]
+  },
+  {
+   "word": "bonfives",
+   "cands": [
+    [
+     "bonfires",
+     1
+    ],
+    [
+     "confines",
+     2
+    ],
+    [
+     "bonfire",
+     2
+    ],
+    [
+     "confides",
+     2
+    ]
+   ]
+  },
+  {
+   "word": "righteongress",
+   "cands": []
+  },
+  {
+   "word": "wotchid",
+   "cands": [
+    [
+     "watched",
+     2
+    ],
+    [
+     "orchid",
+     2
+    ],
+    [
+     "notched",
+     2
+    ],
+    [
+     "botched",
+     2
+    ],
+    [
+     "witched",
+     2
+    ]
+   ]
+  },
+  {
+   "word": "attitade",
+   "cands": [
+    [
+     "attitude",
+     1
+    ],
+    [
+     "attitudes",
+     2
+    ],
+    [
+     "altitude",
+     2
+    ],
+    [
+     "aptitude",
+     2
+    ]
+   ]
+  },
+  {
+   "word": "invire",
+   "cands": [
+    [
+     "invite",
+     1
+    ],
+    [
+     "inside",
+     2
+    ],
+    [
+     "entire",
+     2
+    ],
+    [
+     "invited",
+     2
+    ],
+    [
+     "inline",
+     2
+    ],
+    [
+     "indie",
+     2
+    ]
+   ]
+  },
+  {
+   "word": "assarja",
+   "cands": [
+    [
+     "assyria",
+     2
+    ],
+    [
+     "asmara",
+     2
+    ]
+   ]
+  },
+  {
+   "word": "hinself",
+   "cands": [
+    [
+     "himself",
+     1
+    ],
+    [
+     "itself",
+     2
+    ],
+    [
+     "herself",
+     2
+    ],
+    [
+     "tinsel",
+     2
+    ],
+    [
+     "hansel",
+     2
+    ],
+    [
+     "nonself",
+     2
+    ]
+   ]
+  },
+  {
+   "word": "yuraye",
+   "cands": [
+    [
+     "curate",
+     2
+    ],
+    [
+     "curare",
+     2
+    ]
+   ]
+  },
+  {
+   "word": "nowe",
+   "cands": [
+    [
+     "now",
+     1
+    ],
+    [
+     "note",
+     1
+    ],
+    [
+     "none",
+     1
+    ],
+    [
+     "node",
+     1
+    ],
+    [
+     "nose",
+     1
+    ],
+    [
+     "lowe",
+     1
+    ]
+   ]
+  },
+  {
+   "word": "invi",
+   "cands": [
+    [
+     "inv",
+     1
+    ],
+    [
+     "inti",
+     1
+    ],
+    [
+     "invt",
+     1
+    ],
+    [
+     "in",
+     2
+    ],
+    [
+     "into",
+     2
+    ],
+    [
+     "info",
+     2
+    ]
+   ]
+  },
+  {
+   "word": "monifest",
+   "cands": [
+    [
+     "manifest",
+     1
+    ],
+    [
+     "monies",
+     2
+    ],
+    [
+     "manifesto",
+     2
+    ],
+    [
+     "manifests",
+     2
+    ],
+    [
+     "monist",
+     2
+    ]
+   ]
+  },
+  {
+   "word": "heis",
+   "cands": [
+    [
+     "his",
+     1
+    ],
+    [
+     "hers",
+     1
+    ],
+    [
+     "hess",
+     1
+    ],
+    [
+     "hes",
+     1
+    ],
+    [
+     "heirs",
+     1
+    ],
+    [
+     "heir",
+     1
+    ]
+   ]
+  },
+  {
+   "word": "sarprised",
+   "cands": [
+    [
+     "surprised",
+     1
+    ],
+    [
+     "surprise",
+     2
+    ],
+    [
+     "surprises",
+     2
+    ],
+    [
+     "apprised",
+     2
+    ]
+   ]
+  },
+  {
+   "word": "didn",
+   "cands": [
+    [
+     "did",
+     1
+    ],
+    [
+     "din",
+     1
+    ],
+    [
+     "dion",
+     1
+    ],
+    [
+     "dido",
+     1
+    ],
+    [
+     "dian",
+     1
+    ],
+    [
+     "in",
+     2
+    ]
+   ]
+  },
+  {
+   "word": "ceetain",
+   "cands": [
+    [
+     "certain",
+     1
+    ],
+    [
+     "contain",
+     2
+    ],
+    [
+     "captain",
+     2
+    ],
+    [
+     "retain",
+     2
+    ],
+    [
+     "curtain",
+     2
+    ],
+    [
+     "pertain",
+     2
+    ]
+   ]
+  },
+  {
+   "word": "acdienng",
+   "cands": []
+  },
+  {
+   "word": "movelty",
+   "cands": [
+    [
+     "novelty",
+     1
+    ],
+    [
+     "poverty",
+     2
+    ],
+    [
+     "lovely",
+     2
+    ],
+    [
+     "modesty",
+     2
+    ],
+    [
+     "moseley",
+     2
+    ],
+    [
+     "moiety",
+     2
+    ]
+   ]
+  },
+  {
+   "word": "bassius",
+   "cands": [
+    [
+     "cassius",
+     1
+    ],
+    [
+     "basis",
+     2
+    ],
+    [
+     "basics",
+     2
+    ],
+    [
+     "basins",
+     2
+    ],
+    [
+     "bassist",
+     2
+    ],
+    [
+     "basses",
+     2
+    ]
+   ]
+  },
+  {
+   "word": "thise",
+   "cands": [
+    [
+     "this",
+     1
+    ],
+    [
+     "these",
+     1
+    ],
+    [
+     "those",
+     1
+    ],
+    [
+     "thine",
+     1
+    ],
+    [
+     "thisbe",
+     1
+    ],
+    [
+     "the",
+     2
+    ]
+   ]
+  },
+  {
+   "word": "stiaing",
+   "cands": [
+    [
+     "string",
+     2
+    ],
+    [
+     "sitting",
+     2
+    ],
+    [
+     "skiing",
+     2
+    ],
+    [
+     "timing",
+     2
+    ],
+    [
+     "sailing",
+     2
+    ],
+    [
+     "strain",
+     2
+    ]
+   ]
+  },
+  {
+   "word": "muuch",
+   "cands": [
+    [
+     "much",
+     1
+    ],
+    [
+     "mulch",
+     1
+    ],
+    [
+     "munch",
+     1
+    ],
+    [
+     "such",
+     2
+    ],
+    [
+     "march",
+     2
+    ],
+    [
+     "match",
+     2
+    ]
+   ]
+  },
+  {
+   "word": "belleray",
+   "cands": [
+    [
+     "bellay",
+     2
+    ]
+   ]
+  },
+  {
+   "word": "miping",
+   "cands": [
+    [
+     "mining",
+     1
+    ],
+    [
+     "mixing",
+     1
+    ],
+    [
+     "piping",
+     1
+    ],
+    [
+     "wiping",
+     1
+    ],
+    [
+     "miking",
+     1
+    ],
+    [
+     "moping",
+     1
+    ]
+   ]
+  },
+  {
+   "word": "opproaces",
+   "cands": [
+    [
+     "approaches",
+     2
+    ]
+   ]
+  },
+  {
+   "word": "sus",
+   "cands": [
+    [
+     "us",
+     1
+    ],
+    [
+     "sun",
+     1
+    ],
+    [
+     "sub",
+     1
+    ],
+    [
+     "bus",
+     1
+    ],
+    [
+     "sum",
+     1
+    ],
+    [
+     "sur",
+     1
+    ]
+   ]
+  },
+  {
+   "word": "glas",
+   "cands": [
+    [
+     "gas",
+     1
+    ],
+    [
+     "glass",
+     1
+    ],
+    [
+     "las",
+     1
+    ],
+    [
+     "glad",
+     1
+    ],
+    [
+     "gals",
+     1
+    ],
+    [
+     "alas",
+     1
+    ]
+   ]
+  },
+  {
+   "word": "wamen",
+   "cands": [
+    [
+     "women",
+     1
+    ],
+    [
+     "amen",
+     1
+    ],
+    [
+     "ramen",
+     1
+    ],
+    [
+     "waken",
+     1
+    ],
+    [
+     "waxen",
+     1
+    ],
+    [
+     "when",
+     2
+    ]
+   ]
+  },
+  {
+   "word": "dinas",
+   "cands": [
+    [
+     "dinar",
+     1
+    ],
+    [
+     "divas",
+     1
+    ],
+    [
+     "dina",
+     1
+    ],
+    [
+     "dias",
+     1
+    ],
+    [
+     "dinars",
+     1
+    ],
+    [
+     "dinah",
+     1
+    ]
+   ]
+  },
+  {
+   "word": "nunaturally",
+   "cands": [
+    [
+     "unnaturally",
+     1
+    ],
+    [
+     "naturally",
+     2
+    ]
+   ]
+  },
+  {
+   "word": "seuse",
+   "cands": [
+    [
+     "sense",
+     1
+    ],
+    [
+     "reuse",
+     1
+    ],
+    [
+     "seuss",
+     1
+    ],
+    [
+     "meuse",
+     1
+    ],
+    [
+     "use",
+     2
+    ],
+    [
+     "see",
+     2
+    ]
+   ]
+  },
+  {
+   "word": "courtiess",
+   "cands": [
+    [
+     "courtiers",
+     1
+    ],
+    [
+     "counties",
+     2
+    ],
+    [
+     "courtesy",
+     2
+    ],
+    [
+     "countless",
+     2
+    ],
+    [
+     "countess",
+     2
+    ],
+    [
+     "couriers",
+     2
+    ]
+   ]
+  },
+  {
+   "word": "thind",
+   "cands": [
+    [
+     "think",
+     1
+    ],
+    [
+     "thing",
+     1
+    ],
+    [
+     "third",
+     1
+    ],
+    [
+     "thin",
+     1
+    ],
+    [
+     "thine",
+     1
+    ],
+    [
+     "hind",
+     1
+    ]
+   ]
+  },
+  {
+   "word": "bidogical",
+   "cands": [
+    [
+     "biological",
+     2
+    ]
+   ]
+  },
+  {
+   "word": "llangewl",
+   "cands": []
+  },
+  {
+   "word": "tcarful",
+   "cands": [
+    [
+     "tearful",
+     1
+    ],
+    [
+     "careful",
+     2
+    ],
+    [
+     "fearful",
+     2
+    ],
+    [
+     "tactful",
+     2
+    ],
+    [
+     "earful",
+     2
+    ],
+    [
+     "capful",
+     2
+    ]
+   ]
+  },
+  {
+   "word": "onr",
+   "cands": [
+    [
+     "on",
+     1
+    ],
+    [
+     "or",
+     1
+    ],
+    [
+     "our",
+     1
+    ],
+    [
+     "one",
+     1
+    ],
+    [
+     "nor",
+     1
+    ],
+    [
+     "ont",
+     1
+    ]
+   ]
+  },
+  {
+   "word": "socialis",
+   "cands": [
+    [
+     "socialist",
+     1
+    ],
+    [
+     "socialism",
+     1
+    ],
+    [
+     "socials",
+     1
+    ],
+    [
+     "socialise",
+     1
+    ],
+    [
+     "social",
+     2
+    ],
+    [
+     "socially",
+     2
+    ]
+   ]
+  },
+  {
+   "word": "iimn",
+   "cands": [
+    [
+     "limn",
+     1
+    ],
+    [
+     "in",
+     2
+    ],
+    [
+     "time",
+     2
+    ],
+    [
+     "sign",
+     2
+    ],
+    [
+     "him",
+     2
+    ],
+    [
+     "ii",
+     2
+    ]
+   ]
+  },
+  {
+   "word": "brliament",
+   "cands": [
+    [
+     "parliament",
+     2
+    ]
+   ]
+  },
+  {
+   "word": "nowi",
+   "cands": [
+    [
+     "now",
+     1
+    ],
+    [
+     "nodi",
+     1
+    ],
+    [
+     "nowt",
+     1
+    ],
+    [
+     "not",
+     2
+    ],
+    [
+     "new",
+     2
+    ],
+    [
+     "no",
+     2
+    ]
+   ]
+  },
+  {
+   "word": "fint",
+   "cands": [
+    [
+     "find",
+     1
+    ],
+    [
+     "fine",
+     1
+    ],
+    [
+     "int",
+     1
+    ],
+    [
+     "fit",
+     1
+    ],
+    [
+     "font",
+     1
+    ],
+    [
+     "mint",
+     1
+    ]
+   ]
+  },
+  {
+   "word": "aaid",
+   "cands": [
+    [
+     "said",
+     1
+    ],
+    [
+     "paid",
+     1
+    ],
+    [
+     "aid",
+     1
+    ],
+    [
+     "acid",
+     1
+    ],
+    [
+     "laid",
+     1
+    ],
+    [
+     "raid",
+     1
+    ]
+   ]
+  },
+  {
+   "word": "obsene",
+   "cands": [
+    [
+     "obscene",
+     1
+    ],
+    [
+     "absence",
+     2
+    ],
+    [
+     "absent",
+     2
+    ],
+    [
+     "observe",
+     2
+    ],
+    [
+     "olsen",
+     2
+    ],
+    [
+     "obese",
+     2
+    ]
+   ]
+  },
+  {
+   "word": "jull",
+   "cands": [
+    [
+     "full",
+     1
+    ],
+    [
+     "july",
+     1
+    ],
+    [
+     "jul",
+     1
+    ],
+    [
+     "null",
+     1
+    ],
+    [
+     "pull",
+     1
+    ],
+    [
+     "bull",
+     1
+    ]
+   ]
+  },
+  {
+   "word": "stike",
+   "cands": [
+    [
+     "strike",
+     1
+    ],
+    [
+     "stake",
+     1
+    ],
+    [
+     "spike",
+     1
+    ],
+    [
+     "stoke",
+     1
+    ],
+    [
+     "stine",
+     1
+    ],
+    [
+     "stile",
+     1
+    ]
+   ]
+  },
+  {
+   "word": "rissedher",
+   "cands": []
+  },
+  {
+   "word": "prepesation",
+   "cands": [
+    [
+     "preparation",
+     2
+    ],
+    [
+     "preposition",
+     2
+    ]
+   ]
+  },
+  {
+   "word": "intrustrd",
+   "cands": [
+    [
+     "entrusted",
+     2
+    ]
+   ]
+  },
+  {
+   "word": "dac",
+   "cands": [
+    [
+     "day",
+     1
+    ],
+    [
+     "dec",
+     1
+    ],
+    [
+     "mac",
+     1
+    ],
+    [
+     "doc",
+     1
+    ],
+    [
+     "dan",
+     1
+    ],
+    [
+     "dad",
+     1
+    ]
+   ]
+  },
+  {
+   "word": "fesus",
+   "cands": [
+    [
+     "jesus",
+     1
+    ],
+    [
+     "fetus",
+     1
+    ],
+    [
+     "fess",
+     1
+    ],
+    [
+     "fests",
+     1
+    ],
+    [
+     "less",
+     2
+    ],
+    [
+     "focus",
+     2
+    ]
+   ]
+  },
+  {
+   "word": "criad",
+   "cands": [
+    [
+     "cried",
+     1
+    ],
+    [
+     "triad",
+     1
+    ],
+    [
+     "read",
+     2
+    ],
+    [
+     "road",
+     2
+    ],
+    [
+     "child",
+     2
+    ],
+    [
+     "trial",
+     2
+    ]
+   ]
+  },
+  {
+   "word": "witheut",
+   "cands": [
+    [
+     "without",
+     1
+    ],
+    [
+     "withers",
+     2
+    ],
+    [
+     "wither",
+     2
+    ],
+    [
+     "withe",
+     2
+    ]
+   ]
+  },
+  {
+   "word": "stndying",
+   "cands": [
+    [
+     "studying",
+     1
+    ],
+    [
+     "standing",
+     2
+    ],
+    [
+     "sending",
+     2
+    ],
+    [
+     "staying",
+     2
+    ],
+    [
+     "sanding",
+     2
+    ],
+    [
+     "undying",
+     2
+    ]
+   ]
+  },
+  {
+   "word": "euting",
+   "cands": [
+    [
+     "eating",
+     1
+    ],
+    [
+     "outing",
+     1
+    ],
+    [
+     "muting",
+     1
+    ],
+    [
+     "eluting",
+     1
+    ],
+    [
+     "using",
+     2
+    ],
+    [
+     "rating",
+     2
+    ]
+   ]
+  },
+  {
+   "word": "namly",
+   "cands": [
+    [
+     "namely",
+     1
+    ],
+    [
+     "name",
+     2
+    ],
+    [
+     "family",
+     2
+    ],
+    [
+     "daily",
+     2
+    ],
+    [
+     "early",
+     2
+    ],
+    [
+     "names",
+     2
+    ]
+   ]
+  },
+  {
+   "word": "talaund",
+   "cands": [
+    [
+     "talmud",
+     2
+    ]
+   ]
+  },
+  {
+   "word": "flato",
+   "cands": [
+    [
+     "flat",
+     1
+    ],
+    [
+     "flats",
+     1
+    ],
+    [
+     "plato",
+     1
+    ],
+    [
+     "flatt",
+     1
+    ],
+    [
+     "flash",
+     2
+    ],
+    [
+     "late",
+     2
+    ]
+   ]
+  },
+  {
+   "word": "bery",
+   "cands": [
+    [
+     "very",
+     1
+    ],
+    [
+     "berry",
+     1
+    ],
+    [
+     "berg",
+     1
+    ],
+    [
+     "bury",
+     1
+    ],
+    [
+     "bert",
+     1
+    ],
+    [
+     "bern",
+     1
+    ]
+   ]
+  },
+  {
+   "word": "facky",
+   "cands": [
+    [
+     "wacky",
+     1
+    ],
+    [
+     "tacky",
+     1
+    ],
+    [
+     "jacky",
+     1
+    ],
+    [
+     "back",
+     2
+    ],
+    [
+     "fact",
+     2
+    ],
+    [
+     "face",
+     2
+    ]
+   ]
+  },
+  {
+   "word": "jou",
+   "cands": [
+    [
+     "you",
+     1
+    ],
+    [
+     "job",
+     1
+    ],
+    [
+     "joe",
+     1
+    ],
+    [
+     "joy",
+     1
+    ],
+    [
+     "jon",
+     1
+    ],
+    [
+     "lou",
+     1
+    ]
+   ]
+  },
+  {
+   "word": "tobe",
+   "cands": [
+    [
+     "tone",
+     1
+    ],
+    [
+     "tube",
+     1
+    ],
+    [
+     "toe",
+     1
+    ],
+    [
+     "tome",
+     1
+    ],
+    [
+     "tote",
+     1
+    ],
+    [
+     "toby",
+     1
+    ]
+   ]
+  },
+  {
+   "word": "vitable",
+   "cands": [
+    [
+     "viable",
+     1
+    ],
+    [
+     "citable",
+     1
+    ],
+    [
+     "table",
+     2
+    ],
+    [
+     "suitable",
+     2
+    ],
+    [
+     "stable",
+     2
+    ],
+    [
+     "visible",
+     2
+    ]
+   ]
+  },
+  {
+   "word": "salked",
+   "cands": [
+    [
+     "walked",
+     1
+    ],
+    [
+     "talked",
+     1
+    ],
+    [
+     "sacked",
+     1
+    ],
+    [
+     "salted",
+     1
+    ],
+    [
+     "stalked",
+     1
+    ],
+    [
+     "sulked",
+     1
+    ]
+   ]
+  },
+  {
+   "word": "theur",
+   "cands": [
+    [
+     "their",
+     1
+    ],
+    [
+     "thur",
+     1
+    ],
+    [
+     "the",
+     2
+    ],
+    [
+     "other",
+     2
+    ],
+    [
+     "they",
+     2
+    ],
+    [
+     "there",
+     2
+    ]
+   ]
+  },
+  {
+   "word": "sarim",
+   "cands": [
+    [
+     "sari",
+     1
+    ],
+    [
+     "saris",
+     1
+    ],
+    [
+     "scrim",
+     1
+    ],
+    [
+     "tarim",
+     1
+    ],
+    [
+     "said",
+     2
+    ],
+    [
+     "paris",
+     2
+    ]
+   ]
+  },
+  {
+   "word": "chese",
+   "cands": [
+    [
+     "these",
+     1
+    ],
+    [
+     "cheese",
+     1
+    ],
+    [
+     "chest",
+     1
+    ],
+    [
+     "chase",
+     1
+    ],
+    [
+     "chose",
+     1
+    ],
+    [
+     "chess",
+     1
+    ]
+   ]
+  },
+  {
+   "word": "pansed",
+   "cands": [
+    [
+     "passed",
+     1
+    ],
+    [
+     "paused",
+     1
+    ],
+    [
+     "parsed",
+     1
+    ],
+    [
+     "panned",
+     1
+    ],
+    [
+     "panted",
+     1
+    ],
+    [
+     "paned",
+     1
+    ]
+   ]
+  },
+  {
+   "word": "eleasar",
+   "cands": [
+    [
+     "eleazar",
+     1
+    ],
+    [
+     "eleanor",
+     2
+    ],
+    [
+     "releaser",
+     2
+    ],
+    [
+     "leaser",
+     2
+    ]
+   ]
+  },
+  {
+   "word": "shaak",
+   "cands": [
+    [
+     "shark",
+     1
+    ],
+    [
+     "shack",
+     1
+    ],
+    [
+     "shank",
+     1
+    ],
+    [
+     "shaka",
+     1
+    ],
+    [
+     "spaak",
+     1
+    ],
+    [
+     "shall",
+     2
+    ]
+   ]
+  },
+  {
+   "word": "hacd",
+   "cands": [
+    [
+     "had",
+     1
+    ],
+    [
+     "hard",
+     1
+    ],
+    [
+     "hand",
+     1
+    ],
+    [
+     "hack",
+     1
+    ],
+    [
+     "and",
+     2
+    ],
+    [
+     "have",
+     2
+    ]
+   ]
+  },
+  {
+   "word": "keissing",
+   "cands": [
+    [
+     "kissing",
+     1
+    ],
+    [
+     "missing",
+     2
+    ],
+    [
+     "pissing",
+     2
+    ],
+    [
+     "messing",
+     2
+    ],
+    [
+     "hissing",
+     2
+    ],
+    [
+     "lessing",
+     2
+    ]
+   ]
+  },
+  {
+   "word": "tnid",
+   "cands": [
+    [
+     "enid",
+     1
+    ],
+    [
+     "and",
+     2
+    ],
+    [
+     "this",
+     2
+    ],
+    [
+     "find",
+     2
+    ],
+    [
+     "said",
+     2
+    ],
+    [
+     "did",
+     2
+    ]
+   ]
+  },
+  {
+   "word": "ful",
+   "cands": [
+    [
+     "full",
+     1
+    ],
+    [
+     "fun",
+     1
+    ],
+    [
+     "jul",
+     1
+    ],
+    [
+     "fuel",
+     1
+    ],
+    [
+     "flu",
+     1
+    ],
+    [
+     "fur",
+     1
+    ]
+   ]
+  },
+  {
+   "word": "vilent",
+   "cands": [
+    [
+     "silent",
+     1
+    ],
+    [
+     "violent",
+     1
+    ],
+    [
+     "vilest",
+     1
+    ],
+    [
+     "client",
+     2
+    ],
+    [
+     "talent",
+     2
+    ],
+    [
+     "vincent",
+     2
+    ]
+   ]
+  },
+  {
+   "word": "weas",
+   "cands": [
+    [
+     "was",
+     1
+    ],
+    [
+     "wear",
+     1
+    ],
+    [
+     "weak",
+     1
+    ],
+    [
+     "peas",
+     1
+    ],
+    [
+     "seas",
+     1
+    ],
+    [
+     "webs",
+     1
+    ]
+   ]
+  },
+  {
+   "word": "ifor",
+   "cands": [
+    [
+     "for",
+     1
+    ],
+    [
+     "igor",
+     1
+    ],
+    [
+     "or",
+     2
+    ],
+    [
+     "if",
+     2
+    ],
+    [
+     "info",
+     2
+    ],
+    [
+     "form",
+     2
+    ]
+   ]
+  },
+  {
+   "word": "socter",
+   "cands": [
+    [
+     "soccer",
+     1
+    ],
+    [
+     "softer",
+     1
+    ],
+    [
+     "sorter",
+     1
+    ],
+    [
+     "souter",
+     1
+    ],
+    [
+     "scoter",
+     1
+    ],
+    [
+     "sector",
+     2
+    ]
+   ]
+  },
+  {
+   "word": "teeling",
+   "cands": [
+    [
+     "feeling",
+     1
+    ],
+    [
+     "telling",
+     1
+    ],
+    [
+     "keeling",
+     1
+    ],
+    [
+     "peeling",
+     1
+    ],
+    [
+     "reeling",
+     1
+    ],
+    [
+     "teeming",
+     1
+    ]
+   ]
+  },
+  {
+   "word": "iussex",
+   "cands": [
+    [
+     "sussex",
+     1
+    ],
+    [
+     "essex",
+     2
+    ],
+    [
+     "russel",
+     2
+    ],
+    [
+     "wessex",
+     2
+    ],
+    [
+     "mussel",
+     2
+    ],
+    [
+     "busses",
+     2
+    ]
+   ]
+  },
+  {
+   "word": "tound",
+   "cands": [
+    [
+     "found",
+     1
+    ],
+    [
+     "sound",
+     1
+    ],
+    [
+     "round",
+     1
+    ],
+    [
+     "bound",
+     1
+    ],
+    [
+     "pound",
+     1
+    ],
+    [
+     "wound",
+     1
+    ]
+   ]
+  },
+  {
+   "word": "aut",
+   "cands": [
+    [
+     "at",
+     1
+    ],
+    [
+     "but",
+     1
+    ],
+    [
+     "out",
+     1
+    ],
+    [
+     "art",
+     1
+    ],
+    [
+     "act",
+     1
+    ],
+    [
+     "put",
+     1
+    ]
+   ]
+  },
+  {
+   "word": "disporal",
+   "cands": [
+    [
+     "disposal",
+     1
+    ],
+    [
+     "diaspora",
+     2
+    ],
+    [
+     "dispersal",
+     2
+    ],
+    [
+     "disposals",
+     2
+    ],
+    [
+     "disloyal",
+     2
+    ],
+    [
+     "diasporas",
+     2
+    ]
+   ]
+  },
+  {
+   "word": "leseon",
+   "cands": [
+    [
+     "lesson",
+     1
+    ],
+    [
+     "lesion",
+     1
+    ],
+    [
+     "lessons",
+     2
+    ],
+    [
+     "lemon",
+     2
+    ],
+    [
+     "leon",
+     2
+    ],
+    [
+     "lisbon",
+     2
+    ]
+   ]
+  },
+  {
+   "word": "ehenna",
+   "cands": [
+    [
+     "henna",
+     1
+    ],
+    [
+     "gehenna",
+     1
+    ],
+    [
+     "vienna",
+     2
+    ],
+    [
+     "jenna",
+     2
+    ],
+    [
+     "chennai",
+     2
+    ],
+    [
+     "elena",
+     2
+    ]
+   ]
+  },
+  {
+   "word": "treatifurl",
+   "cands": []
+  },
+  {
+   "word": "hatel",
+   "cands": [
+    [
+     "hotel",
+     1
+    ],
+    [
+     "hate",
+     1
+    ],
+    [
+     "hated",
+     1
+    ],
+    [
+     "hazel",
+     1
+    ],
+    [
+     "hates",
+     1
+    ],
+    [
+     "patel",
+     1
+    ]
+   ]
+  },
+  {
+   "word": "damo",
+   "cands": [
+    [
+     "demo",
+     1
+    ],
+    [
+     "damn",
+     1
+    ],
+    [
+     "dam",
+     1
+    ],
+    [
+     "dame",
+     1
+    ],
+    [
+     "damon",
+     1
+    ],
+    [
+     "dams",
+     1
+    ]
+   ]
+  }
+ ],
+ "detok": [
+  {
+   "in": "The cat ' s hat , and ( this ) is it .",
+   "out": "The cat's hat, and (this) is it."
+  },
+  {
+   "in": "i think i ' m right .",
+   "out": "i think i'm right."
+  },
+  {
+   "in": "hello world . this is new",
+   "out": "hello world. this is new"
+  },
+  {
+   "in": "and then ? yes ! no",
+   "out": "and then? yes! no"
+  },
+  {
+   "in": "  spaced   out  ,  text  ",
+   "out": "spaced out, text"
+  }
+ ],
+ "tidy": {
+  "in": [
+   "The cat ' s hat , and ( this ) is it .",
+   "i think i ' m right .",
+   "hello world . this is new",
+   "and then ? yes ! no",
+   "  spaced   out  ,  text  "
+  ],
+  "out": [
+   "The cat's hat, and (this) is it.",
+   "I think I'm right.",
+   "Hello world. This is new",
+   "and then? Yes! No",
+   "spaced out, text"
+  ]
+ },
+ "fix": [
+  {
+   "name": "smhd",
+   "in": [
+    "We are all hollow men . We have",
+    "eyes but we do not",
+    "have the vision to see the reality",
+    "of life . We depend on each",
+    "other in every aspect of life . we",
+    "do not have the courage to",
+    "take a decision by auiselves and",
+    "stand on our decision . We learned",
+    "bram our mistakes , but when time",
+    "passes we do the same mistake",
+    "again . Justice is banished from",
+    "this world . We only identiby",
+    "fautts in others . We do not look",
+    "the positive side of others . We",
+    "are the puppets who depends",
+    "on other . We have brain but",
+    "we do not use it , we",
+    "can not use it properly .",
+    "Our Country \" Pakistan '",
+    "My country name is Pakistan . It",
+    "is located in South Asia . In the s oeuthest",
+    "is Iran , in south locate Arabian sea ,",
+    "in East is India , in North",
+    "is China and North west locate"
+   ],
+   "out": [
+    "We are all hollow men. We have",
+    "eyes but we do not",
+    "have the vision to see the reality",
+    "of life. We depend on each",
+    "other in every aspect of life. we",
+    "do not have the courage to",
+    "take a decision by ourselves and",
+    "stand on our decision. We learned",
+    "bram our mistakes, but when time",
+    "passes we do the same mistake",
+    "again. Justice is banished from",
+    "this world. We only identify",
+    "faults in others. We do not look",
+    "the positive side of others. We",
+    "are the puppets who depends",
+    "on other. We have brain but",
+    "we do not use it, we",
+    "can not use it properly.",
+    "Our Country \" Pakistan '",
+    "My country name is Pakistan. It",
+    "is located in South Asia. In the s oeuthest",
+    "is Iran, in south locate Arabian sea,",
+    "in East is India, in North",
+    "is China and North west locate"
+   ],
+   "changes": [
+    [
+     "auiselves",
+     "ourselves"
+    ],
+    [
+     "identiby",
+     "identify"
+    ],
+    [
+     "fautts",
+     "faults"
+    ]
+   ]
+  },
+  {
+   "name": "iam",
+   "in": [
+    "colmmns . This is the invoriable practice of cncient",
+    "whether paragrophed or mot , would be laid but in",
+    "original of the Gospel , whether written on a roll or codex ,",
+    "a simple and serviceable book . It was robust -the number",
+    "an easy form of book in which  to find a",
+    "reference",
+    "The edge of this sheet was affached to a wooden dowel",
+    "this - and it was casily stored . It hed two disadvantuges . It",
+    "and the sheet wound round this central pain . The roll made",
+    "which have survived the centuries is auple evidence of",
+    "was generally a single-sided form of book , and it was not",
+    "overwhelmed Herculaneum and Pompeii in A.D. 79 , his",
+    "the elder Pling tells of the use of papyrus in roll-making . ",
+    "The other form of book was the coderx . In this the",
+    "they are in modern books",
+    "sheets were bound together down one edge much as"
+   ],
+   "out": [
+    "columns. This is the invariable practice of ancient",
+    "whether paragrophed or mot, would be laid but in",
+    "original of the Gospel, whether written on a roll or codex,",
+    "a simple and serviceable book. It was robust -the number",
+    "an easy form of book in which to find a",
+    "reference",
+    "The edge of this sheet was attached to a wooden dowel",
+    "this - and it was easily stored. It had two disadvantages. It",
+    "and the sheet wound round this central pain. The roll made",
+    "which have survived the centuries is ample evidence of",
+    "was generally a single-sided form of book, and it was not",
+    "overwhelmed Herculaneum and Pompeii in A.D. 79, his",
+    "the elder Pling tells of the use of papyrus in roll-making.",
+    "The other form of book was the codex. In this the",
+    "they are in modern books",
+    "sheets were bound together down one edge much as"
+   ],
+   "changes": [
+    [
+     "colmmns",
+     "columns"
+    ],
+    [
+     "invoriable",
+     "invariable"
+    ],
+    [
+     "cncient",
+     "ancient"
+    ],
+    [
+     "affached",
+     "attached"
+    ],
+    [
+     "casily",
+     "easily"
+    ],
+    [
+     "hed",
+     "had"
+    ],
+    [
+     "disadvantuges",
+     "disadvantages"
+    ],
+    [
+     "auple",
+     "ample"
+    ],
+    [
+     "coderx",
+     "codex"
+    ]
+   ]
+  }
+ ]
+}
