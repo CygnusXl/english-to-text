@@ -76,9 +76,16 @@
       </div>
       <div>
         <h3>With fixes <span id="lm-status" class="hint" aria-live="polite"></span></h3>
-        <textarea id="text" rows="12" spellcheck="false" aria-label="Text with fixes applied (editable)"></textarea>
-        <p class="hint">Unknown words are re-checked against the surrounding sentence, and punctuation spacing and
+        <div id="text-view" class="textbox" tabindex="0" aria-label="Text with fixes; changed words are highlighted"></div>
+        <textarea id="text" rows="12" spellcheck="false" hidden aria-label="Text with fixes (editable)"></textarea>
+        <div class="row"><button id="edit" type="button">Edit text</button></div>
+        <p class="hint">Highlighted words were changed (hover one to see the original). Unknown, rare and wrong-in-context
+          words are re-checked against the surrounding sentence, merged words are split, and punctuation spacing and
           capital letters are tidied. Copy and download use this text. Always compare with the left side.</p>
+        <details id="changes" hidden>
+          <summary id="changes-sum"></summary>
+          <ul id="changes-list"></ul>
+        </details>
       </div>
     </div>
     <div class="row">
@@ -100,9 +107,11 @@
       <li>Each line is resized and its contrast is stretched, so every line looks the same to the network.</li>
       <li>A small neural network (CNN + BiLSTM + CTC), trained from scratch on IAM and the Student Messy Handwritten
         Dataset, reads each line. The left box shows exactly what it read.</li>
-      <li>Words the dictionary does not know are re-checked: close dictionary words are scored by a small language
-        model (DistilBERT) that looks at the surrounding sentence, and one replaces the word only if it fits clearly
-        better. Names in the middle of a sentence are left alone.</li>
+      <li>A small language model (DistilBERT) looks at the surrounding sentence. Words the dictionary does not know
+        and rare words are compared with close dictionary words, merged words are split ("isnoone" becomes "is no
+        one"), and common words that do not fit are compared with one-letter alternatives ("four" becomes "your").
+        A change is made only if it fits clearly better, and names in the middle of a sentence are left alone.
+        Changed words are highlighted.</li>
       <li>Simple rules tidy the spacing around punctuation and add capital letters. The result is the right box,
         which you can edit before copying or downloading.</li>
     </ol>

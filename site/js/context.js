@@ -89,17 +89,51 @@ export class WordPiece {
   }
 }
 
-// ---- Stage B: out-of-dictionary words re-scored with the language model ------------------------
+// ---- Stage B: three passes with a masked language model -----------------------------------------
+// 1. unknown words: close dictionary words, and splits into 2-3 common words ("isnoone" -> "is no one")
+// 2. rare words (dictionary rank >= 12000, e.g. "jour"): close, more common words
+// 3. common words that are single word pieces: one masked pass, alternatives one edit away ("four" -> "your")
+// Each pass works on the output of the one before and never touches a word an earlier pass changed.
 
 const TOKEN = /[A-Za-z']+|[^A-Za-z']+/g;
 const ROW_BATCH = 16;
 
-export const DEFAULTS = { ctx: 14, k: 6, lamEdit: 5, lamFreq: 0.1, delta: 1, minLen: 3, skipNames: true };
+export const DEFAULTS = {
+  ctx: 14, k: 6,
+  lamEdit: 5, lamFreq: 0.1, delta: 1, minLen: 3, skipNames: true,
+  lamSplit: 3, splitMinLen: 5, splitTop: 3,
+  rareRank: 12000, rareLamEdit: 3, rareLamFreq: 0.1, rareDelta: 6,
+  rwLamEdit: 2, rwLamFreq: 0.3, rwDelta: 6, rwK: 8,
+};
+
+const tokensOf = (line) => [...line.matchAll(TOKEN)].map((m) => ({ text: m[0], start: m.index, end: m.index + m[0].length }));
+
+function matchCase(original, word) {
+  if (original === original.toUpperCase() && original.length > 1) return word.toUpperCase();
+  return /[A-Z]/.test(original[0]) ? word.charAt(0).toUpperCase() + word.slice(1) : word;
+}
+
+/** reps: [{start, end, text, original}] ascending. marks: [{start, end, original}]. Returns the new line and marks. */
+export function applyReplacements(line, marks, reps) {
+  let out = "", pos = 0;
+  for (const r of reps) { out += line.slice(pos, r.start) + r.text; pos = r.end; }
+  out += line.slice(pos);
+  const moved = (index) => reps.reduce((sum, r) => (r.end <= index ? sum + r.text.length - (r.end - r.start) : sum), 0);
+  const next = marks.map((m) => ({ start: m.start + moved(m.start), end: m.end + moved(m.start), original: m.original }));
+  let delta = 0;
+  for (const r of reps) {
+    next.push({ start: r.start + delta, end: r.start + delta + r.text.length, original: r.original });
+    delta += r.text.length - (r.end - r.start);
+  }
+  return { line: out, marks: next.sort((a, b) => a.start - b.start) };
+}
+
+const isFree = (marks, start, end) => !marks.some((m) => m.start < end && start < m.end);
 
 export class ContextFixer {
   /** corrector: a TextCorrector (dictionary). session: onnxruntime session of the masked language model. */
   constructor({ corrector, tokenizer, session, ort, options = {} }) {
-    this.corrector = corrector;
+    this.dict = corrector;
     this.tok = tokenizer;
     this.session = session;
     this.ort = ort;
@@ -107,7 +141,34 @@ export class ContextFixer {
     this.total = corrector.counts.reduce((a, b) => a + b, 0);
   }
 
-  /** Sum of log P(piece) for each candidate, masking each piece and the later pieces of the same word. */
+  flog(word) {
+    return Math.log((this.dict.countOf(word) || 1) / this.total);
+  }
+
+  async run(rows) {
+    const width = Math.max(...rows.map((r) => r.length));
+    const ids = new BigInt64Array(rows.length * width);
+    const att = new BigInt64Array(rows.length * width);
+    rows.forEach((r, i) => r.forEach((id, j) => { ids[i * width + j] = BigInt(id); att[i * width + j] = 1n; }));
+    const T = this.ort.Tensor;
+    const result = await this.session.run({
+      input_ids: new T("int64", ids, [rows.length, width]),
+      attention_mask: new T("int64", att, [rows.length, width]),
+    });
+    return { data: result.logits.data, width, vocab: result.logits.dims[2] };
+  }
+
+  /** log P(true id) at one position of one row. */
+  static logProb({ data, width, vocab }, row, pos, truth) {
+    const base = (row * width + pos) * vocab;
+    let max = -Infinity;
+    for (let v = 0; v < vocab; v++) if (data[base + v] > max) max = data[base + v];
+    let sum = 0;
+    for (let v = 0; v < vocab; v++) sum += Math.exp(data[base + v] - max);
+    return data[base + truth] - max - Math.log(sum);
+  }
+
+  /** Sum of log P(piece) for each candidate, masking each piece and the later pieces of the same candidate. */
   async scores(left, names, right) {
     const o = this.o, tok = this.tok;
     const L = tok.encode(left.toLowerCase()).slice(-o.ctx);
@@ -125,25 +186,8 @@ export class ContextFixer {
     const out = new Array(names.length).fill(0);
     for (let a = 0; a < rows.length; a += ROW_BATCH) {
       const batch = rows.slice(a, a + ROW_BATCH);
-      const width = Math.max(...batch.map((r) => r.ids.length));
-      const ids = new BigInt64Array(batch.length * width);
-      const att = new BigInt64Array(batch.length * width);
-      batch.forEach((r, i) => r.ids.forEach((id, j) => { ids[i * width + j] = BigInt(id); att[i * width + j] = 1n; }));
-      const T = this.ort.Tensor;
-      const result = await this.session.run({
-        input_ids: new T("int64", ids, [batch.length, width]),
-        attention_mask: new T("int64", att, [batch.length, width]),
-      });
-      const logits = result.logits.data;
-      const V = result.logits.dims[2];
-      batch.forEach((r, i) => {
-        const base = (i * width + r.pos) * V;
-        let max = -Infinity;
-        for (let v = 0; v < V; v++) if (logits[base + v] > max) max = logits[base + v];
-        let sum = 0;
-        for (let v = 0; v < V; v++) sum += Math.exp(logits[base + v] - max);
-        out[r.owner] += logits[base + r.truth] - max - Math.log(sum);
-      });
+      const result = await this.run(batch.map((r) => r.ids));
+      batch.forEach((r, i) => { out[r.owner] += ContextFixer.logProb(result, i, r.pos, r.truth); });
     }
     return out;
   }
@@ -156,44 +200,149 @@ export class ContextFixer {
     return prev === "" || ".!?".includes(prev[prev.length - 1]);
   }
 
-  /** Returns the corrected lines. onProgress(done, total) is called after each unknown word. */
-  async fixLines(rawLines, onProgress = () => {}) {
-    const o = this.o, dict = this.corrector;
-    const lines = rawLines.map(detok);
-    const plan = [];
-    lines.forEach((line, li) => {
-      const toks = line.match(TOKEN) || [];
-      toks.forEach((t, ti) => {
-        if (!/[A-Za-z]/.test(t[0]) || t.includes("'") || t.length < o.minLen || dict.has(t)) return;
-        if (o.skipNames && /[A-Z]/.test(t[0]) && !ContextFixer.sentenceStart(toks, ti, lines, li)) return;
-        plan.push({ li, ti, t, toks });
-      });
-    });
-    const replaced = new Map();
-    let done = 0;
-    for (const { li, ti, t, toks } of plan) {
-      onProgress(done++, plan.length);
-      const cands = dict.candidates(t, o.k);
-      if (!cands.length) continue;
-      const lw = t.toLowerCase();
-      const names = [lw, ...cands.map((c) => c.word)];
-      const eds = [0, ...cands.map((c) => c.distance)];
-      let left = toks.slice(0, ti).join("");
-      let right = toks.slice(ti + 1).join("");
-      if (li > 0) left = lines[li - 1] + " " + left;
-      if (li + 1 < lines.length) right = right + " " + lines[li + 1];
-      const lm = await this.scores(left, names, right);
-      const comb = names.map((n, i) => lm[i] - o.lamEdit * eds[i] + o.lamFreq * Math.log((dict.countOf(n) || 1) / this.total));
+  context(plain, ti, lines, li) {
+    let left = plain.slice(0, ti).join("");
+    let right = plain.slice(ti + 1).join("");
+    if (li > 0) left = lines[li - 1] + " " + left;
+    if (li + 1 < lines.length) right = right + " " + lines[li + 1];
+    return [left.toLowerCase(), right.toLowerCase()];
+  }
+
+  /** Shared by passes 1 and 2: score "names" (the word first) and take the best if it clearly beats the word. */
+  async passScored(lines, marks, work, label, onProgress) {
+    const results = lines.map(() => []);
+    for (let n = 0; n < work.length; n++) {
+      onProgress(label, n, work.length);
+      const w = work[n];
+      const [left, right] = this.context(w.plain, w.ti, lines, w.li);
+      const lm = await this.scores(left, w.names, right);
+      const score = w.names.map((_, i) => w.score(lm[i], i));
       let best = 1;
-      for (let i = 2; i < names.length; i++) if (comb[i] > comb[best]) best = i;
-      if (comb[best] - comb[0] > o.delta) {
-        let w = names[best];
-        if (t === t.toUpperCase() && t.length > 1) w = w.toUpperCase();
-        else if (/[A-Z]/.test(t[0])) w = w.charAt(0).toUpperCase() + w.slice(1);
-        replaced.set(li + ":" + ti, w);
+      for (let i = 2; i < w.names.length; i++) if (score[i] > score[best]) best = i;
+      if (score[best] - score[0] > w.delta) {
+        results[w.li].push({ start: w.tok.start, end: w.tok.end, text: matchCase(w.tok.text, w.names[best]), original: w.tok.text });
       }
     }
-    onProgress(plan.length, plan.length);
-    return lines.map((line, li) => (line.match(TOKEN) || []).map((t, ti) => replaced.get(li + ":" + ti) ?? t).join(""));
+    onProgress(label, work.length, work.length);
+    return lines.map((line, li) => applyReplacements(line, marks[li], results[li]));
   }
+
+  async passUnknown(lines, marks, onProgress) {
+    const o = this.o, dict = this.dict, work = [];
+    lines.forEach((line, li) => {
+      const toks = tokensOf(line), plain = toks.map((t) => t.text);
+      toks.forEach((tok, ti) => {
+        const t = tok.text;
+        if (!/[A-Za-z]/.test(t[0]) || t.includes("'") || t.length < o.minLen || dict.has(t)) return;
+        if (o.skipNames && /[A-Z]/.test(t[0]) && !ContextFixer.sentenceStart(plain, ti, lines, li)) return;
+        const lw = t.toLowerCase();
+        const names = [lw], eds = [0], spaces = [0], freq = [this.flog(lw)];
+        for (const c of dict.candidates(lw, o.k)) { names.push(c.word); eds.push(c.distance); spaces.push(0); freq.push(this.flog(c.word)); }
+        if (lw.length >= o.splitMinLen) {
+          for (const s of dict.splits(lw, o.splitTop)) {
+            const parts = s.split(" ");
+            names.push(s); eds.push(0); spaces.push(parts.length - 1);
+            freq.push(parts.reduce((sum, p) => sum + this.flog(p), 0) / parts.length);
+          }
+        }
+        if (names.length === 1) return;
+        work.push({
+          li, ti, tok, plain, names, delta: o.delta,
+          score: (lm, i) => lm - o.lamEdit * eds[i] - o.lamSplit * spaces[i] + o.lamFreq * freq[i],
+        });
+      });
+    });
+    return this.passScored(lines, marks, work, "unknown words", onProgress);
+  }
+
+  async passRare(lines, marks, onProgress) {
+    const o = this.o, dict = this.dict, work = [];
+    lines.forEach((line, li) => {
+      const toks = tokensOf(line), plain = toks.map((t) => t.text);
+      toks.forEach((tok, ti) => {
+        const t = tok.text, lw = t.toLowerCase();
+        if (!/[A-Za-z]/.test(t[0]) || t.includes("'") || t.length < 3 || !dict.has(lw) || dict.rankOf(lw) < o.rareRank) return;
+        if (!isFree(marks[li], tok.start, tok.end)) return;
+        if (/[A-Z]/.test(t[0]) && !ContextFixer.sentenceStart(plain, ti, lines, li)) return;
+        const cands = dict.candidates(lw, o.k);
+        if (!cands.length) return;
+        const names = [lw, ...cands.map((c) => c.word)], eds = [0, ...cands.map((c) => c.distance)];
+        work.push({
+          li, ti, tok, plain, names, delta: o.rareDelta,
+          score: (lm, i) => lm - o.rareLamEdit * eds[i] + o.rareLamFreq * this.flog(names[i]),
+        });
+      });
+    });
+    return this.passScored(lines, marks, work, "rare words", onProgress);
+  }
+
+  async passCommon(lines, marks, onProgress) {
+    const o = this.o, dict = this.dict, tok = this.tok, items = [];
+    const single = (w) => { const ids = tok.word(w); return ids.length === 1 && ids[0] !== tok.unk ? ids[0] : null; };
+    lines.forEach((line, li) => {
+      const toks = tokensOf(line), plain = toks.map((t) => t.text);
+      toks.forEach((token, ti) => {
+        const t = token.text, lw = t.toLowerCase();
+        if (!/[A-Za-z]/.test(t[0]) || t.includes("'") || t.length < 3 || !dict.has(lw)) return;
+        if (!isFree(marks[li], token.start, token.end)) return;
+        if (/[A-Z]/.test(t[0]) && !ContextFixer.sentenceStart(plain, ti, lines, li)) return;
+        const oid = single(lw);
+        if (oid === null) return;
+        const cands = dict.candidates(lw, o.rwK, { maxDistance: 1, only: (w) => single(w) !== null });
+        if (!cands.length) return;
+        const [left, right] = this.context(plain, ti, lines, li);
+        const L = tok.encode(left).slice(-o.ctx), R = tok.encode(right).slice(0, o.ctx);
+        items.push({ li, token, lw, oid, ids: [tok.cls, ...L, tok.mask, ...R, tok.sep], pos: 1 + L.length, cands: cands.map((c) => ({ ...c, id: single(c.word) })) });
+      });
+    });
+    const results = lines.map(() => []);
+    for (let a = 0; a < items.length; a += ROW_BATCH) {
+      onProgress("common words", a, items.length);
+      const batch = items.slice(a, a + ROW_BATCH);
+      const result = await this.run(batch.map((x) => x.ids));
+      batch.forEach((x, i) => {
+        const s0 = ContextFixer.logProb(result, i, x.pos, x.oid) + o.rwLamFreq * this.flog(x.lw);
+        let best = null, bs = -Infinity;
+        for (const c of x.cands) {
+          const sc = ContextFixer.logProb(result, i, x.pos, c.id) - o.rwLamEdit * c.distance + o.rwLamFreq * this.flog(c.word);
+          if (sc > bs) { bs = sc; best = c.word; }
+        }
+        if (bs - s0 > o.rwDelta) results[x.li].push({ start: x.token.start, end: x.token.end, text: matchCase(x.token.text, best), original: x.token.text });
+      });
+    }
+    onProgress("common words", items.length, items.length);
+    return lines.map((line, li) => applyReplacements(line, marks[li], results[li].sort((p, q) => p.start - q.start)));
+  }
+
+  /**
+   * Returns { lines, marks }: the fixed lines and, per line, the words that were changed
+   * as {start, end, original}. onProgress(stageName, done, total) is called as it works.
+   */
+  async fixLines(rawLines, onProgress = () => {}) {
+    let lines = rawLines.map(detok);
+    let marks = lines.map(() => []);
+    for (const pass of [this.passUnknown, this.passRare, this.passCommon]) {
+      const res = await pass.call(this, lines, marks, onProgress);
+      lines = res.map((r) => r.line);
+      marks = res.map((r) => r.marks);
+    }
+    return { lines, marks };
+  }
+}
+
+/** Fallback when the language model is unavailable: the plain dictionary fix, with the same {lines, marks} result. */
+export function dictionaryFix(rawLines, corrector) {
+  const lines = [], marks = [];
+  rawLines.map(detok).forEach((line) => {
+    const reps = [];
+    for (const t of tokensOf(line)) {
+      if (!/[A-Za-z]/.test(t.text[0])) continue;
+      const fixed = corrector.fixWord(t.text);
+      if (fixed !== t.text) reps.push({ start: t.start, end: t.end, text: fixed, original: t.text });
+    }
+    const res = applyReplacements(line, [], reps);
+    lines.push(res.line);
+    marks.push(res.marks);
+  });
+  return { lines, marks };
 }
