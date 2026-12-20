@@ -52,12 +52,14 @@ export class TextCorrector {
     this.words = [];
     this.counts = [];
     this.set = new Set();
+    this.countMap = new Map();
     for (const line of dictionaryText.split("\n")) {
       const [word, count] = line.trim().split(" ");
       if (!word) continue;
       this.words.push(word);
       this.counts.push(Number(count));
       this.set.add(word);
+      this.countMap.set(word, Number(count));
     }
     this.masks = Int32Array.from(this.words, letterMask);
     this.byLength = new Map();
@@ -87,6 +89,32 @@ export class TextCorrector {
     }
     this.cache.set(q, bestWord);
     return bestWord;
+  }
+
+  countOf(word) {
+    return this.countMap.get(word) || 0;
+  }
+
+  has(word) {
+    return this.set.has(word.toLowerCase());
+  }
+
+  /** Up to k dictionary words within maxDistance edits, closest first, ties broken by frequency: [{word, distance, count}]. */
+  candidates(word, k = 6) {
+    const q = word.toLowerCase();
+    const qm = letterMask(q);
+    const found = [];
+    for (let len = q.length - this.maxDistance; len <= q.length + this.maxDistance; len++) {
+      const bucket = this.byLength.get(len);
+      if (!bucket) continue;
+      for (const i of bucket) {
+        if (popcount(qm ^ this.masks[i]) > 2 * this.maxDistance) continue;
+        const d = osaDistance(q, this.words[i], this.maxDistance);
+        if (d <= this.maxDistance) found.push({ word: this.words[i], distance: d, count: this.counts[i] });
+      }
+    }
+    found.sort((a, b) => a.distance - b.distance || b.count - a.count);
+    return found.slice(0, k);
   }
 
   fixWord(word) {

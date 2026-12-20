@@ -1,10 +1,14 @@
 import { preparePage, cropLine, normalizeLine, createRecognizer, MAX_SIDE } from "./pipeline.js";
 import { TextCorrector } from "./correct.js";
+import { ContextFixer, WordPiece, tidyLines } from "./context.js";
 
 const $ = (id) => document.getElementById(id);
 const tick = () => new Promise((r) => setTimeout(r, 0));
 
-const state = { cv: null, ort: null, recognizer: null, corrector: null, bitmap: null, rotation: 0, rawLines: [], busy: false };
+const state = {
+  cv: null, ort: null, recognizer: null, corrector: null, bitmap: null, rotation: 0, rawLines: [], busy: false,
+  contextFixer: null, contextLoading: null, contextResult: null, contextRun: 0, contextFailed: false,
+};
 
 function setStatus(key, text, kind) {
   $("st-" + key).textContent = text;
@@ -47,13 +51,27 @@ async function loadRecognizer() {
     return;
   }
   const meta = await metaResponse.json();
+  const ort = await ensureOrt();
+  const bytes = await fetchBytes("model/model.onnx", (p) => setStatus("model", `downloading ${p}%`, "busy"));
+  setStatus("model", "starting…", "busy");
+  state.recognizer = await createRecognizer(ort, bytes, meta);
+  setStatus("model", "ready", "ok");
+}
+
+async function ensureOrt() {
+  if (state.ort) return state.ort;
   await loadScript("vendor/ort.wasm.min.js");
   const ort = window.ort;
   ort.env.wasm.wasmPaths = new URL("vendor/", document.baseURI).href;
   ort.env.wasm.numThreads = self.crossOriginIsolated ? Math.min(4, navigator.hardwareConcurrency || 2) : 1;
   state.ort = ort;
-  const response = await fetch("model/model.onnx");
-  if (!response.ok) throw new Error("model/model.onnx is missing");
+  return ort;
+}
+
+/** Download a file with a progress callback (whole percent). */
+async function fetchBytes(url, onProgress) {
+  const response = await fetch(url);
+  if (!response.ok) throw new Error(url + " is missing");
   const total = Number(response.headers.get("content-length")) || 0;
   const reader = response.body.getReader();
   const chunks = [];
@@ -63,14 +81,12 @@ async function loadRecognizer() {
     if (done) break;
     chunks.push(value);
     received += value.length;
-    if (total) setStatus("model", `downloading ${Math.round((100 * received) / total)}%`, "busy");
+    if (total) onProgress(Math.round((100 * received) / total));
   }
   const bytes = new Uint8Array(received);
   let offset = 0;
   for (const c of chunks) { bytes.set(c, offset); offset += c.length; }
-  setStatus("model", "starting…", "busy");
-  state.recognizer = await createRecognizer(ort, bytes, meta);
-  setStatus("model", "ready", "ok");
+  return bytes;
 }
 
 async function loadDictionary() {
@@ -187,9 +203,61 @@ function grayToCanvas(cv, gray, boxes, canvas) {
 }
 
 function renderText() {
-  const fix = $("fix").checked && state.corrector;
-  const lines = state.rawLines.map((l) => (fix ? state.corrector.fixText(l) : l));
-  $("text").value = lines.join("\n");
+  const raw = state.rawLines;
+  $("text-raw").value = raw.join("\n");
+  let lines = raw;
+  if (state.contextResult && state.contextResult.key === raw.join("\n")) lines = state.contextResult.lines;
+  else if (state.contextFailed && state.corrector) lines = raw.map((l) => state.corrector.fixText(l)); // fallback
+  $("text").value = tidyLines(lines).join("\n");
+}
+
+// ---- language-model correction (downloaded when the first page is read) ----------------------
+
+function setLmStatus(text) {
+  $("lm-status").textContent = text ? "(" + text + ")" : "";
+}
+
+async function loadContextFixer() {
+  if (state.contextFixer) return state.contextFixer;
+  if (!state.contextLoading) {
+    state.contextLoading = (async () => {
+      if (!state.corrector) throw new Error("The dictionary is not loaded.");
+      const ort = await ensureOrt();
+      setLmStatus("downloading 0%");
+      const [vocab, bytes] = await Promise.all([
+        fetch("lm/vocab.txt").then((r) => { if (!r.ok) throw new Error("lm/vocab.txt is missing"); return r.text(); }),
+        fetchBytes("lm/distilbert-mlm-quantized.onnx", (p) => setLmStatus(`downloading ${p}%`)),
+      ]);
+      setLmStatus("starting…");
+      const session = await ort.InferenceSession.create(bytes, { executionProviders: ["wasm"] });
+      state.contextFixer = new ContextFixer({ corrector: state.corrector, tokenizer: new WordPiece(vocab), session, ort });
+      setLmStatus("ready");
+      return state.contextFixer;
+    })().catch((error) => { state.contextLoading = null; throw error; });
+  }
+  return state.contextLoading;
+}
+
+/** Fix the unknown words of the current text with the language model (cached until the text changes). */
+async function applyContext() {
+  const key = state.rawLines.join("\n");
+  if (!key || state.contextFailed) return;
+  if (state.contextResult && state.contextResult.key === key) return renderText();
+  const myRun = ++state.contextRun;
+  try {
+    const fixer = await loadContextFixer();
+    const lines = await fixer.fixLines(state.rawLines, (done, total) => {
+      if (myRun === state.contextRun) setLmStatus(total ? `checking words ${done} of ${total}` : "nothing to check");
+    });
+    if (myRun !== state.contextRun) return; // the page was read again or the box was switched off meanwhile
+    state.contextResult = { key, lines };
+    setLmStatus("fixes applied");
+  } catch (error) {
+    console.error(error);
+    state.contextFailed = true;
+    setLmStatus("language model unavailable, using the dictionary instead");
+  }
+  renderText();
 }
 
 async function run() {
@@ -226,6 +294,9 @@ async function run() {
     });
 
     state.rawLines = [];
+    loadContextFixer().catch(() => {}); // start the download now so it is ready when reading ends
+    state.contextResult = null;
+    state.contextRun++;
     const BATCH = 4;
     const readStart = performance.now();
     for (let i = 0; i < n; i += BATCH) {
@@ -240,6 +311,7 @@ async function run() {
     const seconds = Math.round((performance.now() - started) / 1000);
     $("result-summary").textContent = `Read ${n} line${n === 1 ? "" : "s"} in ${seconds} s. Check the text and fix any mistakes below.`;
     setProgress(100, "Done.");
+    applyContext(); // fixes the unknown words in the background; the left side stays untouched
   } catch (error) {
     console.error(error);
     showError(error.message || String(error));
@@ -251,14 +323,11 @@ async function run() {
 }
 
 $("run").addEventListener("click", run);
-$("fix").addEventListener("change", () => {
-  if (!state.corrector) { $("fix").checked = false; return showError("The dictionary is not loaded."); }
-  renderText();
-});
+
 $("copy").addEventListener("click", async () => {
   try { await navigator.clipboard.writeText($("text").value); $("copy").textContent = "Copied"; }
   catch { $("text").select(); document.execCommand("copy"); $("copy").textContent = "Copied"; }
-  setTimeout(() => ($("copy").textContent = "Copy text"), 1500);
+  setTimeout(() => ($("copy").textContent = "Copy text with fixes"), 1500);
 });
 $("download").addEventListener("click", () => {
   const url = URL.createObjectURL(new Blob([$("text").value], { type: "text/plain" }));
@@ -269,3 +338,4 @@ $("download").addEventListener("click", () => {
 
 // Handy for tests: lets a script wait until start-up has finished.
 window.__ready = ready;
+window.__app = { state, applyContext, renderText };
