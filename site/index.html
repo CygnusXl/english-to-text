@@ -96,16 +96,24 @@
     <h2>How it works and what to expect</h2>
     <ol>
       <li>The page is straightened and shadows are removed (OpenCV).</li>
-      <li>Text lines are found with a projection profile.</li>
+      <li>Text lines are found with a projection profile and cut out one by one.</li>
+      <li>Each line is resized and its contrast is stretched, so every line looks the same to the network.</li>
       <li>A small neural network (CNN + BiLSTM + CTC), trained from scratch on IAM and the Student Messy Handwritten
-        Dataset, reads each line.</li>
-      <li>A small language model (DistilBERT, downloaded once, about 66 MB) re-checks words the dictionary does not know
-        against the surrounding sentence, and simple rules tidy punctuation and capital letters. The result is shown
-        next to the untouched text so you can compare.</li>
+        Dataset, reads each line. The left box shows exactly what it read.</li>
+      <li>Words the dictionary does not know are re-checked: close dictionary words are scored by a small language
+        model (DistilBERT) that looks at the surrounding sentence, and one replaces the word only if it fits clearly
+        better. Names in the middle of a sentence are left alone.</li>
+      <li>Simple rules tidy the spacing around punctuation and add capital letters. The result is the right box,
+        which you can edit before copying or downloading.</li>
     </ol>
-    <p>It is a university project, not a finished product. Accuracy depends on the handwriting and the photo; always
-      check the result. Reading a page can take from several seconds to a minute or more, depending on your device.</p>
-    <p class="hint">The Student Messy Handwritten Dataset is licensed CC BY-NC 4.0 (non-commercial use only). The optional language model is DistilBERT (Apache-2.0, Sanh et al. 2019).</p>
+    <p>Everything runs in your browser and your image is never uploaded. The first time you read a page, the language
+      model (about 66 MB) is downloaded once, so that first read takes longer.</p>
+    <p>It is a university project, not a finished product. On separate test lines from the IAM dataset, about 5% of
+      characters were still wrong after the fixes; a photo of a whole page will be worse because line finding and
+      lighting add errors. Accuracy depends on the handwriting and the photo, so always check the result against the
+      left box. Reading a page can take from several seconds to a minute or more, depending on your device.</p>
+    <p class="hint">The Student Messy Handwritten Dataset is licensed CC BY-NC 4.0 (non-commercial use only). The
+      language model is DistilBERT (Apache-2.0, Sanh et al. 2019).</p>
   </section>
 </main>
 <script type="module" src="js/main.js"></script>
