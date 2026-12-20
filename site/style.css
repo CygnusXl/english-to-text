@@ -38,3 +38,9 @@ select { font:inherit; padding:.4rem .6rem; border-radius:.4rem; max-width:100%;
 .compare { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: .5rem 0; }
 .compare h3 { margin: 0 0 .4rem; font-size: 1rem; }
 @media (max-width: 760px) { .compare { grid-template-columns: 1fr; } }
+.textbox { width: 100%; box-sizing: border-box; height: 19em; overflow: auto; white-space: pre-wrap; word-break: break-word;
+  font: 15px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; padding: .7rem; border-radius: 8px;
+  border: 1px solid var(--line); background: var(--bg); color: var(--ink); }
+.textbox mark { background: rgba(255, 190, 0, .38); color: inherit; border-radius: 3px; padding: 0 2px; cursor: help; }
+#changes ul { margin: .4rem 0 0; padding-left: 1.2rem; }
+#text-raw { height: 19em; }

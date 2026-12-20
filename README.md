@@ -109,8 +109,8 @@ and the test lines scored once (CER / WER; method and caveats in [`docs/grammar_
 
 | Test set | Lines | Model only | Plain dictionary fix | Language-model fix |
 |---|---|---|---|---|
-| IAM | 2,915 | 6.39% / 23.37% | 5.93% / 18.01% | **5.34% / 16.94%** |
-| SMHD (pages 1 to 120 only) | 201 | 4.82% / 19.12% | 4.15% / 15.56% | **3.85% / 14.70%** |
+| IAM | 2,915 | 6.39% / 23.37% | 5.93% / 18.01% | **5.16% / 15.88%** |
+| SMHD (pages 1 to 120 only) | 201 | 4.82% / 19.12% | 4.15% / 15.56% | **3.72% / 13.93%** |
 
 These use spacing-normalised text on both sides, so they differ a little from the table above. The SMHD subset is
 smaller and easier than the full 661-line split: compare rows within a table only.
@@ -124,8 +124,9 @@ contains phone photos; there was no tuning and only one run.
 `site/` is a static website that does everything in the visitor's browser (no server, no API, the photo
 is never uploaded): OpenCV.js cleans and straightens the page, finds the text lines, the trained model
 runs through ONNX Runtime Web, and optional steps fix near-miss words (a dictionary, or DistilBERT reading the
-surrounding sentence, downloaded once when the first page is read) and tidy punctuation and capitals. The
-result page shows the untouched text on the left and the fixed text on the right. The JavaScript
+surrounding sentence, downloaded once when the first page is read; it also splits merged words and fixes real words
+that do not fit) and tidy punctuation and capitals. The
+result page shows the untouched text on the left and the fixed text on the right, with changed words highlighted. The JavaScript
 mirrors `src/line_detection.py`, `src/preprocess.py`, `src/correct.py` and `src/context_fix.py`.
 
 **Publish it**
